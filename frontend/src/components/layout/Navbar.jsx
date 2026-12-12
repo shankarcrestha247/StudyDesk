@@ -1,6 +1,7 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import Container from "./Container";
 import Button from "../ui/Button";
+import { useAuth } from "../../hooks/useAuth";
 
 function LogoMark() {
   return (
@@ -19,6 +20,14 @@ function LogoMark() {
 }
 
 export default function Navbar() {
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
+
+  async function handleLogout() {
+    navigate("/"); // go home first, then clear the user
+    await logout();
+  }
+
   return (
     <header className="border-b-4 border-gold bg-navy">
       <Container className="flex items-center justify-between py-3">
@@ -27,12 +36,23 @@ export default function Navbar() {
           <span className="hidden sm:inline">StudyDesk</span>
         </Link>
         <nav className="flex items-center gap-3">
-          <Button as={Link} to="/login" variant="secondary">
-            Login
-          </Button>
-          <Button as={Link} to="/register">
-            Sign Up
-          </Button>
+          {user ? (
+            <>
+              <Button as={Link} to="/dashboard" variant="secondary">
+                Dashboard
+              </Button>
+              <Button onClick={handleLogout}>Log out</Button>
+            </>
+          ) : (
+            <>
+              <Button as={Link} to="/login" variant="secondary">
+                Login
+              </Button>
+              <Button as={Link} to="/register">
+                Sign Up
+              </Button>
+            </>
+          )}
         </nav>
       </Container>
     </header>

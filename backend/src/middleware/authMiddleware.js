@@ -1,5 +1,6 @@
 import { COOKIE_NAME, verifyToken } from "../utils/token.js";
 import { AppError } from "../utils/AppError.js";
+import { findById } from "../models/userModel.js";
 
 export function protect(req, res, next) {
   const token = req.cookies?.[COOKIE_NAME];
@@ -17,4 +18,17 @@ export function protect(req, res, next) {
 
   req.userId = decoded.id;
   next();
+}
+export function restrictTo(...roles) {
+  return async (req, res, next) => {
+    const user = await findById(req.userId);
+    if (!user) {
+      throw new AppError("User no longer exists", 401);
+    }
+    if (!roles.includes(user.role)) {
+      throw new AppError("You do not have permission to do this", 403);
+    }
+    req.user = user;
+    next();
+  };
 }

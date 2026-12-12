@@ -21,21 +21,26 @@ export default function Register() {
   const [errors, setErrors] = useState({});
   const [serverError, setServerError] = useState("");
   const [submitting, setSubmitting] = useState(false);
+
   function handleChange(e) {
-    setForm({ ...form, [e.target.name]: e.target.value });
+    const { name, type, value, checked } = e.target;
+    setForm({ ...form, [name]: type === "checkbox" ? checked : value });
   }
+
   async function handleSubmit(e) {
     e.preventDefault();
     setServerError("");
     const nextErrors = validateRegister(form);
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) return;
+
     setSubmitting(true);
     try {
       await register({
         name: form.name.trim(),
         email: form.email.trim(),
         password: form.password,
+        acceptTerms: form.acceptTerms,
       });
       navigate("/login", { state: { registered: true } });
     } catch (error) {
@@ -44,6 +49,7 @@ export default function Register() {
       setSubmitting(false);
     }
   }
+
   return (
     <AuthCard
       title="Create your account"
@@ -51,7 +57,7 @@ export default function Register() {
       footer={
         <>
           Already have an account?{" "}
-          <Link to="/login" className="font-semibold text-brand-700">
+          <Link to="/login" className="font-semibold text-brand-700 hover:underline">
             Log in
           </Link>
         </>
@@ -85,6 +91,7 @@ export default function Register() {
           name="password"
           label="Password"
           autoComplete="new-password"
+          hint="At least 8 characters, with a letter and a number."
           value={form.password}
           onChange={handleChange}
           error={errors.password}
@@ -98,20 +105,29 @@ export default function Register() {
           onChange={handleChange}
           error={errors.confirmPassword}
         />
-        <label className="flex items-start gap-2 text-sm text-slate-700">
-          <input
-            type="checkbox"
-            name="acceptTerms"
-            checked={form.acceptTerms}
-            onChange={(e) => setForm({ ...form, acceptTerms: e.target.checked })}
-            className="mt-1"
-          />
-          <span>
-            I agree to the <Link to="/terms" className="font-semibold text-brand-700">Terms and Conditions</Link>.
-            {errors.acceptTerms && <span className="block text-red-600">{errors.acceptTerms}</span>}
-          </span>
-        </label>
-        <Button type="submit" className="w-full" disabled={submitting}>
+
+        <div>
+          <label className="flex items-center gap-2.5 text-sm text-slate-700">
+            <input
+              type="checkbox"
+              name="acceptTerms"
+              checked={form.acceptTerms}
+              onChange={handleChange}
+              className="h-4 w-4 accent-brand-600"
+            />
+            <span>
+              I agree to the{" "}
+              <Link to="/terms" target="_blank" className="font-semibold text-brand-700 hover:underline">
+                Terms and Conditions
+              </Link>
+            </span>
+          </label>
+          {errors.acceptTerms && (
+            <p className="mt-1.5 text-sm text-red-600">{errors.acceptTerms}</p>
+          )}
+        </div>
+
+        <Button type="submit" size="lg" className="w-full" disabled={submitting}>
           {submitting ? "Creating account..." : "Create account"}
         </Button>
       </form>

@@ -6,9 +6,11 @@ import {
   logoutUser,
   registerUser,
 } from "../api/auth";
+
 export default function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
+  
   useEffect(() => {
     getCurrentUser()
       .then((data) => setUser(data.user))

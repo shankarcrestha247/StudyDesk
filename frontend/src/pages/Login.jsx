@@ -7,35 +7,38 @@ import PasswordInput from "../components/ui/PasswordInput";
 import Button from "../components/ui/Button";
 import { useAuth } from "../hooks/useAuth";
 import { validateLogin } from "../utils/validators";
-export default function Login() {
 
+export default function Login() {
   const { login } = useAuth();
   const location = useLocation();
 
   const [form, setForm] = useState({ email: "", password: "" });
   const [errors, setErrors] = useState({});
-
   const [serverError, setServerError] = useState("");
   const [submitting, setSubmitting] = useState(false);
-  
+
   function handleChange(e) {
     setForm({ ...form, [e.target.name]: e.target.value });
   }
+
   async function handleSubmit(e) {
     e.preventDefault();
     setServerError("");
     const nextErrors = validateLogin(form);
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) return;
+
     setSubmitting(true);
     try {
+      // On success the user is saved in AuthProvider and GuestRoute
+      // automatically sends them to the dashboard.
       await login({ email: form.email.trim(), password: form.password });
     } catch (error) {
       setServerError(error.message);
-    } finally {
       setSubmitting(false);
     }
   }
+
   return (
     <AuthCard
       title="Welcome back"
@@ -43,7 +46,7 @@ export default function Login() {
       footer={
         <>
           New here?{" "}
-          <Link to="/register" className="font-semibold text-brand-700">
+          <Link to="/register" className="font-semibold text-brand-700 hover:underline">
             Create an account
           </Link>
         </>
@@ -74,7 +77,7 @@ export default function Login() {
           onChange={handleChange}
           error={errors.password}
         />
-        <Button type="submit" className="w-full" disabled={submitting}>
+        <Button type="submit" size="lg" className="w-full" disabled={submitting}>
           {submitting ? "Logging in..." : "Log in"}
         </Button>
       </form>

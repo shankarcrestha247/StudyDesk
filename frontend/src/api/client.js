@@ -1,19 +1,14 @@
-
-const API_URL = import.meta.env.VITE_API_URL;
+// One function for every call to the backend.
+// Usage: const data = await api("/auth/me");
+//        const data = await api("/auth/login", { method: "POST", body: { email, password } });
+const BASE_URL = import.meta.env.VITE_API_URL || "/api";
 
 export async function api(path, { method = "GET", body } = {}) {
-  if (!API_URL) {
-    throw new Error(
-      "The server address is not set. Create frontend/.env with VITE_API_URL pointing to your backend."
-    );
-  }
-
   let response;
-
   try {
-    response = await fetch(`${API_URL}${path}`, {
+    response = await fetch(`${BASE_URL}${path}`, {
       method,
-      credentials: "include",
+      credentials: "include", // sends the login cookie
       headers: body ? { "Content-Type": "application/json" } : undefined,
       body: body ? JSON.stringify(body) : undefined,
     });
@@ -21,19 +16,9 @@ export async function api(path, { method = "GET", body } = {}) {
     throw new Error("Cannot reach the server. Is the backend running?");
   }
 
-  let data;
-
-  try {
-    data = await response.json();
-  } catch {
-    // Response is not valid JSON
-  }
-
+  const data = await response.json().catch(() => ({}));
   if (!response.ok) {
-    const error = new Error(data?.message || "Something went wrong");
-    error.status = response.status;
-    throw error;
+    throw new Error(data.message || data.error || "Something went wrong.");
   }
-
   return data;
 }

@@ -1,5 +1,7 @@
 import { Navigate, Outlet, useLocation } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
+
+// Only logged-in users can see the pages inside this route.
 export default function ProtectedRoute() {
   const { user, loading } = useAuth();
   const location = useLocation();
