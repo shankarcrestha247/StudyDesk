@@ -4,6 +4,7 @@ export default function Textarea({ id, label, error, ...props }) {
       <label htmlFor={id} className="mb-1.5 block text-sm font-bold text-slate-800">
         {label}
       </label>
+
       <textarea
         id={id}
         rows={4}
@@ -15,6 +16,7 @@ export default function Textarea({ id, label, error, ...props }) {
         }`}
         {...props}
       />
+      
       {error && <p className="mt-1.5 text-sm text-red-600">{error}</p>}
     </div>
   );
