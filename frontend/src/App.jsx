@@ -7,6 +7,9 @@ import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Terms from "./pages/Terms";
 import Dashboard from "./pages/Dashboard";
+import Announcements from "./pages/Announcements";
+import FocusTimer from "./pages/FocusTimer";
+import AppShell from "./components/layout/AppShell";
 import NotFound from "./pages/NotFound";
 
 export default function App() {
@@ -24,7 +27,11 @@ export default function App() {
 
         {/* Only for logged-in users */}
         <Route element={<ProtectedRoute />}>
-          <Route path="/dashboard" element={<Dashboard />} />
+          <Route element={<AppShell />}>
+            <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/announcements" element={<Announcements />} />
+            <Route path="/focus-timer" element={<FocusTimer />} />
+          </Route>
         </Route>
 
         <Route path="*" element={<NotFound />} />
