@@ -24,11 +24,7 @@ export default function Hero() {
     <section className="py-10 sm:py-16">
       <Container className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
         <div>
-          <span className="inline-flex items-center gap-2 rounded-full bg-brand-100 px-3 py-1 text-xs font-bold uppercase tracking-wide text-brand-800">
-            <span className="h-2 w-2 rounded-full bg-brand-600" />
-            Built for better study days
-          </span>
-          <h1 className="mt-5 text-4xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-5xl">
+          <h1 className="text-4xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-5xl">
             Your semester, fully in motion.
           </h1>
           <p className="mt-4 max-w-md text-lg text-slate-600">
