@@ -22,7 +22,7 @@ const features = [
   },
   {
     title: "Stay focused",
-    text: "Run a Pomodoro timer and link every finished session to the task you worked on.",
+    text: "Use focused Pomodoro sessions and connect them to your study tasks.",
     icon: (
       <Icon>
         <circle cx="12" cy="13" r="8" />
@@ -32,7 +32,7 @@ const features = [
   },
   {
     title: "Notes and announcements",
-    text: "Read subject notes and announcements from your teachers in the same place as your plan.",
+    text: "Keep class notes and teacher updates close to your study plan.",
     icon: (
       <Icon>
         <path d="M5 4h11l3 3v13H5z" />
@@ -44,12 +44,12 @@ const features = [
 
 export default function Features() {
   return (
-    <section id="features" className="scroll-mt-6 pb-16 pt-6">
+    <section id="features" className="scroll-mt-6 py-16 sm:py-20">
       <Container>
         <h2 className="mb-8 max-w-md text-3xl font-extrabold text-slate-900">
           Everything for your study day, in one place
         </h2>
-        <div className="grid gap-5 md:grid-cols-3">
+        <div className="grid items-stretch gap-5 md:grid-cols-3">
           {features.map((f) => (
             <FeatureCard key={f.title} {...f} />
           ))}
