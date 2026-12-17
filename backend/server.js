@@ -8,6 +8,7 @@ import { initDb } from "./src/config/initDb.js";
 import cookieParser from "cookie-parser";
 import { protect, restrictTo } from "./src/middleware/authMiddleware.js";
 import authRoutes from "./src/routes/authRoutes.js"
+import announcementRoutes from "./src/routes/announcementRoutes.js";
 import cors from "cors";
 
 const app = express();
@@ -44,6 +45,7 @@ app.get("/api/about", (req, res) => {
 
 app.use("/api/students",protect, studentsRoutes);
 app.use("/api/auth", authRoutes);
+app.use("/api/announcements", announcementRoutes);
 
 app.get("/api/admin/ping", protect, restrictTo("admin"), (req, res) => {
   res.json({ message: "Hello admin" });
