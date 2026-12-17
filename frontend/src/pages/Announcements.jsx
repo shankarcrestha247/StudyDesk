@@ -53,7 +53,7 @@ export default function Announcements() {
   return (
     <div>
       <h1 className="text-3xl font-extrabold text-slate-900">Announcements</h1>
-      <p className="mt-2 text-slate-600">
+      <p className="mt-2 max-w-[72ch] leading-relaxed text-slate-600">
         {isAdmin
           ? "Post news for students. Only admins can add, edit or delete announcements."
           : "The latest news from your teachers and school."}
@@ -66,7 +66,7 @@ export default function Announcements() {
         </Card>
       )}
 
-      <div className="mt-8 flex flex-col gap-5">
+      <div className="mt-8 flex max-w-[72ch] flex-col gap-4">
         <Alert>{error}</Alert>
         {loading && <p className="text-slate-600">Loading announcements...</p>}
         {!loading && !error && announcements.length === 0 && (

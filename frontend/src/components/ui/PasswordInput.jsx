@@ -12,10 +12,10 @@ export default function PasswordInput({ id, label, error, hint, ...props }) {
           id={id}
           type={visible ? "text" : "password"}
           aria-invalid={!!error}
-          className={`w-full rounded-xl border-2 bg-white py-2.5 pl-3.5 pr-16 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-4 ${
+          className={`w-full rounded-xl border bg-white py-2.5 pl-3.5 pr-16 text-slate-900 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-offset-1 ${
             error
               ? "border-red-500 focus:ring-red-200"
-              : "border-slate-200 focus:border-brand-600 focus:ring-brand-200"
+              : "border-slate-200 focus:border-brand-600 focus:ring-brand-600"
           }`}
           {...props}
         />

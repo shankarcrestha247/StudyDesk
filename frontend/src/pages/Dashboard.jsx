@@ -25,7 +25,7 @@ export default function Dashboard() {
   ];
 
   return (
-    <Container className="py-10 sm:py-14">
+    <Container className="py-8 sm:py-12">
       <p className="text-sm font-bold uppercase tracking-wide text-brand-700">Dashboard</p>
       <h1 className="mt-1 text-4xl font-extrabold text-slate-900">Welcome, {user.name}</h1>
       <p className="mt-2 text-slate-600">
@@ -34,10 +34,10 @@ export default function Dashboard() {
           : "You are signed in as a student."}
       </p>
 
-      <div className="mt-8 grid gap-5 sm:grid-cols-2">
+      <div className="mt-8 grid gap-4 sm:grid-cols-2">
         {details.map((item) => (
           <Card key={item.label}>
-            <p className="text-sm font-semibold text-slate-500">{item.label}</p>
+          <p className="text-sm font-semibold text-slate-500">{item.label}</p>
             <div className="mt-1 break-words text-xl font-bold text-slate-900">{item.value}</div>
           </Card>
         ))}
@@ -45,7 +45,7 @@ export default function Dashboard() {
 
       <div className="mt-8">
         <Alert type="info">
-          Tasks, the focus timer, notes and announcements will be added in the next sprints.
+          Task planning and personal notes are not available yet. Use the sidebar to open your focus timer and teacher announcements.
         </Alert>
       </div>
     </Container>

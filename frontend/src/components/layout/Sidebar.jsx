@@ -47,7 +47,7 @@ export default function Sidebar() {
     <aside className="md:w-60 md:flex-none">
       <nav
         aria-label="App menu"
-        className="flex gap-2 overflow-x-auto rounded-2xl border border-slate-200 bg-white p-2 md:flex-col md:overflow-visible md:p-3"
+        className="flex gap-2 overflow-x-auto rounded-xl border border-slate-200 bg-white p-2 md:flex-col md:overflow-visible md:p-3"
       >
         {links.map((link) => (
           <NavLink
@@ -55,7 +55,7 @@ export default function Sidebar() {
             to={link.to}
             className={({ isActive }) =>
               `flex shrink-0 items-center gap-3 rounded-xl px-4 py-2.5 text-sm font-bold transition-colors ${
-                isActive ? "bg-brand-600 text-white" : "text-slate-700 hover:bg-brand-100"
+                isActive ? "bg-brand-50 text-brand-700 ring-1 ring-brand-200" : "text-slate-700 hover:bg-slate-100"
               }`
             }
           >

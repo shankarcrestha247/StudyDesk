@@ -1,7 +1,7 @@
 const styles = {
   error: "border-red-200 bg-red-50 text-red-800",
   success: "border-green-200 bg-green-50 text-green-800",
-  info: "border-brand-200 bg-brand-50 text-brand-900",
+  info: "border-info/30 bg-brand-50 text-slate-800",
 };
 
 // Shows nothing when there is no message.

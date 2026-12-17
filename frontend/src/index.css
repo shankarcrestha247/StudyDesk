@@ -1,21 +1,63 @@
 @import "tailwindcss";
 
-@theme {
+:root {
+  --bg-canvas: #f8f9fb;
+  --bg-surface: #ffffff;
+  --bg-subtle: #eef2f6;
+  --border-default: #e5e7eb;
+
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+
+  --brand-primary: #4338ca;
+  --brand-hover: #3730a3;
+  --brand-tint: #eef2ff;
+
+  --success: #059669;
+  --warning: #d97706;
+  --info: #0284c7;
+
+  --radius-control: 0.625rem;
+  --radius-card: 0.75rem;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+}
+
+@theme inline {
   --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
 
-  --color-brand-50: #f4f5ff;
-  --color-brand-100: #e3e0ff;
-  --color-brand-200: #cdc7ff;
-  --color-brand-300: #ab9fff;
-  --color-brand-400: #8670ff;
-  --color-brand-500: #6f52fb;
-  --color-brand-600: #5b3df5;
-  --color-brand-700: #4529d6;
-  --color-brand-800: #3922ad;
-  --color-brand-900: #2f208a;
+  --color-brand-50: var(--brand-tint);
+  --color-brand-100: var(--brand-tint);
+  --color-brand-200: #c7d2fe;
+  --color-brand-300: #a5b4fc;
+  --color-brand-400: #818cf8;
+  --color-brand-500: var(--brand-primary);
+  --color-brand-600: var(--brand-primary);
+  --color-brand-700: var(--brand-hover);
+  --color-brand-800: var(--brand-hover);
+  --color-brand-900: var(--text-primary);
+  --color-navy: var(--text-primary);
+  --color-gold: var(--warning);
+  --color-info: var(--info);
 
-  --color-navy: #1f1d5c;
-  --color-gold: #f2c230;
+  --color-slate-50: var(--bg-canvas);
+  --color-slate-100: var(--bg-subtle);
+  --color-slate-200: var(--border-default);
+  --color-slate-300: #cbd5e1;
+  --color-slate-400: var(--text-muted);
+  --color-slate-500: var(--text-muted);
+  --color-slate-600: var(--text-secondary);
+  --color-slate-700: var(--text-secondary);
+  --color-slate-800: var(--text-primary);
+  --color-slate-900: var(--text-primary);
+
+  --color-green-700: var(--success);
+  --color-green-800: #065f46;
+  --color-red-50: #fef2f2;
+  --color-red-200: #fecaca;
+  --color-red-500: #ef4444;
+  --color-red-600: #dc2626;
+  --color-red-700: #b91c1c;
 }
 
 html {
@@ -23,7 +65,20 @@ html {
 }
 
 body {
-  background-color: var(--color-brand-50);
-  color: var(--color-slate-900);
+  min-width: 320px;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
   font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+::selection {
+  background: var(--brand-tint);
+  color: var(--text-primary);
 }

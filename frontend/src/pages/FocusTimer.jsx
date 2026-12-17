@@ -8,8 +8,8 @@ export default function FocusTimer() {
       <h1 className="text-3xl font-extrabold text-slate-900">Focus Timer</h1>
       <p className="mt-2 text-slate-600">Work in 25-minute sessions with short breaks.</p>
 
-      <Card className="mt-8 flex flex-col items-center py-12">
-        <div className="grid h-52 w-52 place-items-center rounded-full border-[12px] border-brand-100 bg-white">
+      <Card className="mt-8 flex flex-col items-center py-10 sm:py-12">
+        <div className="grid h-52 w-52 place-items-center rounded-full border-[10px] border-brand-100 bg-brand-50">
           <span className="text-5xl font-extrabold text-slate-900">25:00</span>
         </div>
         <div className="mt-8 flex gap-3">

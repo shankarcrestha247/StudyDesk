@@ -13,29 +13,28 @@ export default function Navbar() {
   }
 
   return (
-    <header className="bg-black shadow-lg shadow-black/10">
+    <header className="border-b border-slate-200 bg-white">
       <Container className="flex items-center justify-between py-3">
         <Link
-          to="/"
-          className="flex items-center gap-2.5 rounded-lg text-xl font-extrabold text-white transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-300"
+          to={user ? "/dashboard" : "/"}
+          className="flex items-center gap-2.5 rounded-lg text-xl font-extrabold text-slate-900 transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2"
         >
           <img src="/studydesk-logo.png" alt="" className="h-10 w-10 object-contain" />
-          <span className="hidden sm:inline">StudyDesk</span>
+          <span>StudyDesk</span>
         </Link>
         <nav className="flex items-center gap-3">
           {user ? (
             <>
-              <Button as={Link} to="/dashboard" variant="secondary">
-                Dashboard
+              <Button size="nav" onClick={handleLogout}>
+                Log out
               </Button>
-              <Button onClick={handleLogout}>Log out</Button>
             </>
           ) : (
             <>
-              <Button as={Link} to="/login" variant="secondary">
+              <Button as={Link} to="/login" variant="secondary" size="nav">
                 Login
               </Button>
-              <Button as={Link} to="/register">
+              <Button as={Link} to="/register" size="nav">
                 Sign Up
               </Button>
             </>

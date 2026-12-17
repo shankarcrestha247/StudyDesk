@@ -13,13 +13,13 @@ const sections = [
 export default function Terms() {
   return (
     <Container className="py-10 sm:py-14">
-      <article className="mx-auto max-w-2xl">
+      <article className="mx-auto max-w-[72ch]">
         <h1 className="text-4xl font-extrabold text-slate-900">Terms and Conditions</h1>
         <p className="mt-2 text-slate-500">Last updated: December 2026.This is a college project, so these terms are a sample and not legal advice.</p>
         {sections.map(([title, text]) => (
           <section key={title} className="mt-8">
             <h2 className="text-xl font-bold text-slate-900">{title}</h2>
-            <p className="mt-1.5 text-slate-700">{text}</p>
+          <p className="mt-2 leading-relaxed text-slate-700">{text}</p>
           </section>
         ))}
       </article>

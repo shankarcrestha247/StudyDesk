@@ -21,7 +21,7 @@ function PlayIcon() {
 
 export default function Hero() {
   return (
-    <section className="py-10 sm:py-16">
+    <section className="py-12 sm:py-16 lg:py-20">
       <Container className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
         <div>
           <h1 className="text-4xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-5xl">
@@ -42,21 +42,20 @@ export default function Hero() {
         </div>
 
         {/* Save your photo as public/hero.jpg */}
-        <div className="relative flex min-h-[320px] items-end overflow-hidden rounded-3xl bg-[linear-gradient(135deg,#5b3df5,#1f1d5c)] shadow-2xl sm:min-h-[400px]">
+        <div className="relative flex min-h-[320px] items-end overflow-hidden rounded-xl border border-slate-200 bg-brand-700 sm:min-h-[400px]">
           <img
             src="/hero.png"
             alt=""
             className="absolute inset-0 h-full w-full object-cover"
             onError={(e) => (e.currentTarget.style.display = "none")}
           />
-          <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(20,19,63,0.9),rgba(20,19,63,0)_60%)]" />
+          <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(15,23,42,0.82),rgba(15,23,42,0.15)_60%,transparent)]" />
           <div className="relative z-10 p-6 text-white">
-            <p className="text-xs font-bold tracking-widest text-gold">PLAN · FOCUS · PROGRESS</p>
+            <p className="text-xs font-bold tracking-widest text-white">PLAN · FOCUS · PROGRESS</p>
             <h2 className="mt-1 max-w-xs text-2xl font-extrabold leading-snug">
               Everything you need, right when you need it.
             </h2>
           </div>
-          <span className="absolute -bottom-8 -right-8 h-24 w-24 rounded-full bg-gold" aria-hidden="true" />
         </div>
       </Container>
     </section>
