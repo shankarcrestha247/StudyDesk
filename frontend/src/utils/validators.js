@@ -34,3 +34,17 @@ export function validateRegister({ name, email, password, confirmPassword, accep
   }
   return errors;
 }
+
+export function validateAnnouncement({ title = "", body = "" } = {}) {
+  const errors = {};
+  const cleanTitle = typeof title === "string" ? title.trim() : "";
+  const cleanBody = typeof body === "string" ? body.trim() : "";
+
+  if (cleanTitle.length < 3 || cleanTitle.length > 150) {
+    errors.title = "Title must be between 3 and 150 characters";
+  }
+  if (cleanBody.length < 3 || cleanBody.length > 2000) {
+    errors.body = "Message must be between 3 and 2000 characters";
+  }
+  return errors;
+}
