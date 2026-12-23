@@ -15,12 +15,12 @@ export default function Navbar() {
   }
 
   return (
-    <header className="border-b-4 border-gold bg-navy">
+    <header className="border-b border-slate-200 bg-white">
       <Container className="flex items-center justify-between py-3">
         <Link
           to="/"
           aria-label="StudyDesk home"
-          className="rounded-xl bg-white focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-300"
+          className="rounded-xl bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2"
         >
           <img src={logo} alt="StudyDesk" className="h-9 w-auto sm:h-11" />
         </Link>
@@ -35,7 +35,7 @@ export default function Navbar() {
               <Link
                 to="/profile"
                 aria-label="Your profile"
-                className="rounded-full focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-300"
+                className="rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2"
               >
                 <Avatar user={user} size="sm" />
               </Link>
