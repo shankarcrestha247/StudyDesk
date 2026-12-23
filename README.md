@@ -3,6 +3,7 @@ StudyDesk
 Stack
 Backend: Node.js, Express, PostgreSQL
 Frontend: React (JSX), Vite, Tailwind CSS
+
 Run the backend
 Copy backend/.env.example to backend/.env and fill in your values.
 cd backend
