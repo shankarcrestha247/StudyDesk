@@ -11,10 +11,11 @@ export default function AvatarUploader({ user, onChange }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
+  const isAdmin = user.role === "admin";
 
   async function handleFile(e) {
     const file = e.target.files[0];
-    e.target.value = ""; // lets the same file be chosen again later
+    e.target.value = ""; 
     if (!file) return;
 
     setError("");
@@ -54,9 +55,9 @@ export default function AvatarUploader({ user, onChange }) {
       <Avatar user={user} size="xl" />
       <h2 className="mt-4 text-xl font-bold text-slate-900">Profile photo</h2>
       <p className="mt-1 text-sm text-slate-600">
-        {user.role === "admin"
+        {isAdmin
           ? "Optional for administrators."
-          : "A clear photo helps your teachers and classmates recognise you."}{" "}
+          : "Required for students. A clear photo helps your teachers recognise you."}{" "}
         JPG, PNG or WebP, up to 2 MB.
       </p>
 
@@ -74,7 +75,8 @@ export default function AvatarUploader({ user, onChange }) {
         <Button onClick={() => inputRef.current.click()} disabled={busy}>
           {busy ? "Working..." : user.avatar_url ? "Change photo" : "Upload photo"}
         </Button>
-        {user.avatar_url && (
+        {/* Only admins can remove their photo. Students can only replace it. */}
+        {isAdmin && user.avatar_url && (
           <Button variant="danger" onClick={handleRemove} disabled={busy}>
             Remove photo
           </Button>
