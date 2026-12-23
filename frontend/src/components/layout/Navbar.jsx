@@ -9,12 +9,12 @@ export default function Navbar() {
   const { user } = useAuth();
 
   return (
-    <header className="border-b-4 border-gold bg-navy">
+    <header className="border-b border-slate-200 bg-white">
       <Container className="grid grid-cols-[1fr_auto_1fr] items-center py-3">
         <Link
           to="/"
           aria-label="StudyDesk home"
-          className="justify-self-start rounded-xl bg-white focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-300"
+          className="justify-self-start rounded-xl bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2"
         >
           <img src={logo} alt="StudyDesk" className="h-9 w-auto sm:h-11" />
         </Link>
@@ -24,8 +24,8 @@ export default function Navbar() {
             <NavLink
               to="/dashboard"
               className={({ isActive }) =>
-                `border-b-4 px-2 py-1 text-base font-bold text-white transition-colors sm:text-lg ${
-                  isActive ? "border-gold" : "border-transparent hover:border-white/40"
+                `border-b-4 px-2 py-1 text-base font-bold text-slate-900 transition-colors sm:text-lg ${
+                  isActive ? "border-brand-600" : "border-transparent hover:border-slate-300"
                 }`
               }
             >
@@ -39,10 +39,20 @@ export default function Navbar() {
             <ProfileMenu />
           ) : (
             <>
-              <Button as={Link} to="/login" variant="secondary">
+              <Button
+                as={Link}
+                to="/login"
+                variant="primary"
+                className="border border-brand-600 hover:bg-white hover:text-brand-700"
+              >
                 Login
               </Button>
-              <Button as={Link} to="/register">
+              <Button
+                as={Link}
+                to="/register"
+                variant="primary"
+                className="border border-brand-600 hover:bg-white hover:text-brand-700"
+              >
                 Sign Up
               </Button>
             </>

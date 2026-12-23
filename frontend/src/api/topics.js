@@ -1,3 +1,40 @@
+import { api } from "./client";
+
+export function getTopics() {
+  return api("/topics");
+}
+
+export function getTopic(id) {
+  return api(`/topics/${id}`);
+}
+
+export function createTopic(details) {
+  return api("/topics", { method: "POST", body: details });
+}
+
+export function updateTopic(id, details) {
+  return api(`/topics/${id}`, { method: "PUT", body: details });
+}
+
+export function deleteTopic(id) {
+  return api(`/topics/${id}`, { method: "DELETE" });
+}
+
+export function completeTopic(id) {
+  return api(`/topics/${id}/complete`, { method: "POST" });
+}
+
+export function uncompleteTopic(id) {
+  return api(`/topics/${id}/complete`, { method: "DELETE" });
+}
+
+export function favouriteTopic(id) {
+  return api(`/topics/${id}/favourite`, { method: "POST" });
+}
+
+export function unfavouriteTopic(id) {
+  return api(`/topics/${id}/favourite`, { method: "DELETE" });
+}
 
 export function validateTopic({ title, summary, content }) {
   const errors = {};
