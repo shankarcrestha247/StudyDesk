@@ -1,19 +1,29 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import Card from "../components/ui/Card";
 import Alert from "../components/ui/Alert";
 import Avatar from "../components/ui/Avatar";
 import Button from "../components/ui/Button";
+import ProgressBar from "../components/learning/ProgressBar";
 import { useAuth } from "../hooks/useAuth";
+import { getTopics } from "../api/topics";
 import { formatDateTime } from "../utils/formatDate";
 
 export default function Dashboard() {
   const { user } = useAuth();
+  const isStudent = user.role === "student";
+  const [progress, setProgress] = useState(null);
+
+  // users can see learning path they have completed.
+  useEffect(() => {
+    if (!isStudent) return;
+    getTopics()
+      .then((data) => setProgress(data.progress))
+      .catch(() => {});
+  }, [isStudent]);
 
   const roleStyle =
     user.role === "admin" ? "bg-navy text-white" : "bg-brand-100 text-brand-800";
-
-  // Students are asked to add a photo. optional for admins.
-  const needsPhoto = user.role === "student" && !user.avatar_url;
 
   const details = [
     { label: "Name", value: user.name },
@@ -41,23 +51,26 @@ export default function Dashboard() {
         </div>
       </div>
       <p className="mt-3 text-slate-600">
-        {user.role === "admin"
-          ? "You are signed in as an administrator."
-          : "You are signed in as a student."}
+        {isStudent ? "You are signed in as a student." : "You are signed in as an administrator."}
       </p>
 
-      {needsPhoto && (
-        <div className="mt-6 flex flex-col gap-4 rounded-2xl border border-brand-200 bg-brand-50 p-5 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <p className="text-lg font-bold text-slate-900">Add your profile photo</p>
-            <p className="mt-1 text-slate-600">
-              Help your teachers and classmates recognise you. It takes a few seconds.
-            </p>
-          </div>
-          <Button as={Link} to="/profile" className="shrink-0">
-            Add photo
-          </Button>
-        </div>
+      {isStudent && progress && (
+        <Card className="mt-8">
+          <h2 className="mb-4 text-xl font-bold text-slate-900">Your learning progress</h2>
+          <ProgressBar
+            label={
+              progress.total === 0
+                ? "No topics yet"
+                : `${progress.completed} of ${progress.total} topics completed`
+            }
+            percent={progress.percent}
+          />
+          {progress.total > 0 && (
+            <Button as={Link} to="/learnings" className="mt-5">
+              {progress.completed === 0 ? "Start learning" : "Continue learning"}
+            </Button>
+          )}
+        </Card>
       )}
 
       <div className="mt-8 grid gap-5 sm:grid-cols-2">
