@@ -39,6 +39,16 @@ const links = [
       </Icon>
     ),
   },
+  {
+    to: "/profile",
+    label: "Profile",
+    icon: (
+      <Icon>
+        <circle cx="12" cy="8" r="4" />
+        <path d="M4 21a8 8 0 0116 0" />
+      </Icon>
+    ),
+  },
 ];
 
 // Left side menu on desktop, scrollable tab bar on phones.
