@@ -93,7 +93,9 @@ export default function Sidebar() {
             }
           >
             {link.icon}
-            {link.label}
+            {link.to === "/learnings" && user.role?.toLowerCase() === "admin"
+              ? "Manage Topics"
+              : link.label}
           </NavLink>
         ))}
       </nav>

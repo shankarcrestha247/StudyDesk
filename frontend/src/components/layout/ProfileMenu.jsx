@@ -26,7 +26,10 @@ export default function ProfileMenu() {
   }, []);
 
   const items = [
-    { to: "/learnings", label: "My Learning" },
+    {
+      to: "/learnings",
+      label: user.role?.toLowerCase() === "admin" ? "Manage Topics" : "My Learning",
+    },
     ...(user.role === "student" ? [{ to: "/favourites", label: "Favourites" }] : []),
     { to: "/profile", label: "Settings" },
   ];
