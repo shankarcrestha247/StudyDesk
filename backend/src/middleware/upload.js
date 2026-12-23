@@ -1,57 +1,43 @@
 import multer from "multer";
-import path from "path";
-import fs from "fs";
-import crypto from "crypto";
-import { UPLOAD_ROOT } from "../config/uploads.js";
+import fs from "node:fs";
 import { AppError } from "../utils/AppError.js";
+import { AVATAR_DIR } from "../utils/files.js";
 
-function makeUploader({ folder, allowed, maxSizeMb, field }) {
-  const dir = path.join(UPLOAD_ROOT, folder);
-  fs.mkdirSync(dir, { recursive: true });
+// The file extension 
+const ALLOWED_TYPES = {
+  "image/jpeg": ".jpg",
+  "image/png": ".png",
+  "image/webp": ".webp",
+};
 
-  const storage = multer.diskStorage({
-    destination: (req, file, cb) => cb(null, dir),
-    filename: (req, file, cb) => {
-      const random = crypto.randomBytes(8).toString("hex");
-      cb(null, `${Date.now()}-${random}${allowed[file.mimetype]}`);
-    },
-  });
-
-  const uploader = multer({
-    storage,
-    limits: { fileSize: maxSizeMb * 1024 * 1024, files: 1 },
-    fileFilter: (req, file, cb) => {
-      if (!allowed[file.mimetype]) {
-        return cb(new AppError("This file type is not allowed", 400));
-      }
-      cb(null, true);
-    },
-  }).single(field);
-
-  // Turn multer's own errors into  AppError 
-  return (req, res, next) => {
-    uploader(req, res, (err) => {
-      if (!err) return next();
-      if (err instanceof multer.MulterError) {
-        const message =
-          err.code === "LIMIT_FILE_SIZE"
-            ? `File is too large (maximum ${maxSizeMb} MB)`
-            : "Upload failed";
-        return next(new AppError(message, 400));
-      }
-      next(err);
-    });
-  };
-}
-
-// Profile pictures: images only, up to 2 MB
-export const uploadAvatar = makeUploader({
-  folder: "avatars",
-  field: "avatar",
-  maxSizeMb: 2,
-  allowed: {
-    "image/jpeg": ".jpg",
-    "image/png": ".png",
-    "image/webp": ".webp",
+const storage = multer.diskStorage({
+  destination(req, file, cb) {
+    fs.mkdirSync(AVATAR_DIR, { recursive: true });
+    cb(null, AVATAR_DIR);
+  },
+  filename(req, file, cb) {
+    cb(null, `user-${req.userId}-${Date.now()}${ALLOWED_TYPES[file.mimetype]}`);
   },
 });
+
+const upload = multer({
+  storage,
+  limits: { fileSize: 2 * 1024 * 1024, files: 1 }, // 2 MB
+  fileFilter(req, file, cb) {
+    if (!ALLOWED_TYPES[file.mimetype]) {
+      return cb(new AppError("Only JPG, PNG or WebP images are allowed", 400));
+    }
+    cb(null, true);
+  },
+});
+
+export function uploadAvatar(req, res, next) {
+  upload.single("avatar")(req, res, (error) => {
+    if (error instanceof multer.MulterError) {
+      const message =
+        error.code === "LIMIT_FILE_SIZE" ? "Image must be 2 MB or smaller" : "Upload failed";
+      return next(new AppError(message, 400));
+    }
+    next(error);
+  });
+}
