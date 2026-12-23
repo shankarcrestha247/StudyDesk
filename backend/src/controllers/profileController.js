@@ -38,6 +38,9 @@ export async function uploadProfilePicture(req, res) {
 // DELETE profile picture
 export async function removeProfilePicture(req, res) {
   const current = await findById(req.userId);
+  if (current?.role === "student") {
+    throw new AppError("Students must keep a profile picture. Upload a new one to replace it.", 400);
+  }
   const user = await updateUserAvatar(req.userId, null);
   await removeUploadedFile(current?.avatar_url);
   res.json({ message: "Profile picture removed", user });
