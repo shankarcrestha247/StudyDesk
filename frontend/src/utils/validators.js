@@ -87,3 +87,9 @@ export function validateTopic({ title, summary, content }) {
   else if (content.trim().length > 20000) errors.content = "Content must be 20000 characters or fewer.";
   return errors;
 }
+// Returns an error message, or "" when the file is fine.
+export function validatePdfFile(file) {
+  if (file.type !== "application/pdf") return "Choose a PDF file.";
+  if (file.size > 10 * 1024 * 1024) return "The PDF must be 10 MB or smaller.";
+  return "";
+}
