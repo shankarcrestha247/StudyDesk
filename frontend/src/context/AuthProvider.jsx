@@ -1,35 +1,44 @@
 import { useEffect, useState } from "react";
 import { AuthContext } from "./AuthContext";
-import {
-  getCurrentUser,
-  loginUser,
-  logoutUser,
-  registerUser,
-} from "../api/auth";
+import * as authApi from "../api/auth";
 
 export default function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
-  
+
+  // When the app opens, ask the server: "is this person already logged in?"
   useEffect(() => {
-    getCurrentUser()
+      authApi
+        .getCurrentUser()
       .then((data) => setUser(data.user))
       .catch(() => setUser(null))
       .finally(() => setLoading(false));
   }, []);
+
   async function login(credentials) {
-    const data = await loginUser(credentials);
+    const data = await authApi.loginUser(credentials);
     setUser(data.user);
   }
+
   async function register(details) {
-    await registerUser(details);
+    await authApi.registerUser(details);
   }
+
   async function logout() {
-    await logoutUser();
+    try {
+      await authApi.logoutUser();
+    } catch {
+    }
     setUser(null);
   }
+
+  // Used after the profile changes (new name, new picture) so every page updates.
+  function updateUser(nextUser) {
+    setUser(nextUser);
+  }
+
   return (
-    <AuthContext.Provider value={{ user, loading, login, register, logout }}>
+    <AuthContext.Provider value={{ user, loading, login, register, logout, updateUser }}>
       {children}
     </AuthContext.Provider>
   );

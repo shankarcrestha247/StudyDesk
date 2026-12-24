@@ -1,16 +1,15 @@
 import { Router } from "express";
-import { protect, restrictTo } from "../middleware/authMiddleware.js";
+import { protect, restrictTo, requireProfilePicture } from "../middleware/authMiddleware.js";
 import {
   getAnnouncements,
   createAnnouncement,
   updateAnnouncement,
   deleteAnnouncement,
 } from "../controllers/announcementController.js";
-
 const router = Router();
 
 // Everyone below must be logged in.
-router.use(protect);
+router.use(protect, requireProfilePicture);
 
 // Any logged-in user can read.
 router.get("/", getAnnouncements);

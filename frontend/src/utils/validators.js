@@ -48,3 +48,42 @@ export function validateAnnouncement({ title = "", body = "" } = {}) {
   }
   return errors;
 }
+
+export function validateProfile({ name }) {
+  const errors = {};
+  if (name.trim().length < 2) errors.name = "Name must be at least 2 characters.";
+  else if (name.trim().length > 100) errors.name = "Name must be 100 characters or fewer.";
+  return errors;
+}
+
+export function validatePasswordChange({ currentPassword, newPassword, confirmPassword }) {
+  const errors = {};
+  if (!currentPassword) errors.currentPassword = "Enter your current password.";
+  if (newPassword.length < 8) errors.newPassword = "New password must be at least 8 characters.";
+  else if (!/[A-Za-z]/.test(newPassword) || !/\d/.test(newPassword))
+    errors.newPassword = "New password must contain a letter and a number.";
+  else if (newPassword === currentPassword)
+    errors.newPassword = "New password must be different from the current one.";
+  if (confirmPassword !== newPassword) errors.confirmPassword = "Passwords do not match.";
+  return errors;
+}
+
+// Returns an error message, or "" when the file is fine.
+export function validateImageFile(file) {
+  if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+    return "Choose a JPG, PNG or WebP image.";
+  }
+  if (file.size > 2 * 1024 * 1024) return "The image must be 2 MB or smaller.";
+  return "";
+}
+
+export function validateTopic({ title, summary, content }) {
+  const errors = {};
+  if (title.trim().length < 3) errors.title = "Title must be at least 3 characters.";
+  else if (title.trim().length > 150) errors.title = "Title must be 150 characters or fewer.";
+  if (summary.trim().length < 10) errors.summary = "Summary must be at least 10 characters.";
+  else if (summary.trim().length > 300) errors.summary = "Summary must be 300 characters or fewer.";
+  if (content.trim().length < 20) errors.content = "Content must be at least 20 characters.";
+  else if (content.trim().length > 20000) errors.content = "Content must be 20000 characters or fewer.";
+  return errors;
+}

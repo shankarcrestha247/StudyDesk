@@ -9,8 +9,10 @@ import cookieParser from "cookie-parser";
 import { protect, restrictTo } from "./src/middleware/authMiddleware.js";
 import authRoutes from "./src/routes/authRoutes.js"
 import announcementRoutes from "./src/routes/announcementRoutes.js";
+import profileRoutes from "./src/routes/profileRoutes.js";
+import { UPLOAD_ROOT } from "./src/utils/files.js";
 import cors from "cors";
-
+import topicRoutes from "./src/routes/topicRoutes.js";
 const app = express();
 const PORT = 8000;
 
@@ -46,16 +48,23 @@ app.get("/api/about", (req, res) => {
 app.use("/api/students",protect, studentsRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/announcements", announcementRoutes);
+app.use("/api/topics", topicRoutes);
+// Uploaded pictures and files are served from /uploads
+app.use(
+  "/uploads",
+  express.static(UPLOAD_ROOT, {
+    index: false,
+    setHeaders: (res) => res.set("X-Content-Type-Options", "nosniff"),
+  }),
+);
 
+app.use("/api/profile", profileRoutes);
 app.get("/api/admin/ping", protect, restrictTo("admin"), (req, res) => {
   res.json({ message: "Hello admin" });
 });
 app.use(notFound);
 app.use(errorHandler);
 
-// app.listen(PORT, () => {
-//   console.log(`Server is runnin on ${PORT}`);
-// });
 async function start() {
   try{
     await initDb();
