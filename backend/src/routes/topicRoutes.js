@@ -1,11 +1,17 @@
 import { Router } from "express";
 import { protect, restrictTo, requireProfilePicture } from "../middleware/authMiddleware.js";
+import { uploadCover, uploadMaterial } from "../middleware/upload.js";
 import {
   getTopics,
   getTopic,
   createTopic,
   updateTopic,
   deleteTopic,
+  topicMustExist,
+  uploadTopicCover,
+  removeTopicCover,
+  uploadTopicMaterial,
+  removeTopicMaterial,
   completeTopic,
   uncompleteTopic,
   favouriteTopic,
@@ -14,7 +20,7 @@ import {
 
 const router = Router();
 
-// Everyone below must be logged in (and students need a profile picture).
+// Everyone below must be logged in.
 router.use(protect, requireProfilePicture);
 
 // Any logged-in user can read.
@@ -25,6 +31,12 @@ router.get("/:id", getTopic);
 router.post("/", restrictTo("admin"), createTopic);
 router.put("/:id", restrictTo("admin"), updateTopic);
 router.delete("/:id", restrictTo("admin"), deleteTopic);
+
+// Only admins can add or remove topic's cover image and PDF.
+router.post("/:id/cover", restrictTo("admin"), topicMustExist, uploadCover, uploadTopicCover);
+router.delete("/:id/cover", restrictTo("admin"), topicMustExist, removeTopicCover);
+router.post("/:id/material", restrictTo("admin"), topicMustExist, uploadMaterial, uploadTopicMaterial);
+router.delete("/:id/material", restrictTo("admin"), topicMustExist, removeTopicMaterial);
 
 // Only students have progress and favourites.
 router.post("/:id/complete", restrictTo("student"), completeTopic);

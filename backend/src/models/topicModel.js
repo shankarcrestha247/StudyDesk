@@ -12,6 +12,10 @@ created_at TIMESTAMP NOT NULL DEFAULT NOW(),
 updated_at TIMESTAMP
 )
 `);
+  await pool.query("ALTER TABLE topics ADD COLUMN IF NOT EXISTS cover_url TEXT");
+  await pool.query("ALTER TABLE topics ADD COLUMN IF NOT EXISTS file_url TEXT");
+  await pool.query("ALTER TABLE topics ADD COLUMN IF NOT EXISTS file_name VARCHAR(100)");
+
   // One row = "this student has completed this topic"
   await pool.query(`
 CREATE TABLE IF NOT EXISTS topic_progress (
@@ -36,6 +40,7 @@ PRIMARY KEY (user_id, topic_id)
 // whether THIS person completed it or saved it as a favourite.
 const TOPIC_COLUMNS = `
 t.id, t.title, t.summary, t.created_at, t.updated_at,
+t.cover_url, t.file_url, t.file_name,
 GREATEST(1, CEIL(char_length(t.content) / 1000.0))::int AS read_minutes,
 (p.user_id IS NOT NULL) AS completed,
 (f.user_id IS NOT NULL) AS favourite
@@ -84,6 +89,20 @@ export async function deleteTopicById(id) {
   return result.rowCount > 0;
 }
 
+// -----Files-----
+export async function setTopicCover(id, coverUrl) {
+  await pool.query("UPDATE topics SET cover_url = $1 WHERE id = $2", [coverUrl, id]);
+}
+
+export async function setTopicMaterial(id, fileUrl, fileName) {
+  await pool.query("UPDATE topics SET file_url = $1, file_name = $2 WHERE id = $3", [
+    fileUrl,
+    fileName,
+    id,
+  ]);
+}
+
+// -----Progress and Favourites-----
 export async function countProgress(userId) {
   const result = await pool.query(
     `SELECT
