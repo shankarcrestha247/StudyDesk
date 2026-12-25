@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import AuthContext from "./AuthContext";
+import { AuthContext } from "./AuthContext";
 import * as authApi from "../api/auth";
 
 export default function AuthProvider({ children }) {
@@ -9,7 +9,7 @@ export default function AuthProvider({ children }) {
   // When the app opens, ask the server: "is this person already logged in?"
   useEffect(() => {
     authApi
-      .me()
+      .getCurrentUser()
       .then((data) => setUser(data.user))
       .catch(() => setUser(null))
       .finally(() => setLoading(false));
@@ -25,18 +25,19 @@ export default function AuthProvider({ children }) {
   }, []);
 
   async function login(credentials) {
-    const data = await authApi.login(credentials);
+    const data = await authApi.loginUser(credentials);
     setUser(data.user);
   }
 
   async function register(details) {
-    await authApi.register(details);
+    await authApi.registerUser(details);
   }
 
   async function logout() {
     try {
-      await authApi.logout();
+      await authApi.logoutUser();
     } catch {
+      // Clear the local session even if the server cannot be reached.
     }
     setUser(null);
   }

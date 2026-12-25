@@ -17,7 +17,7 @@ import Announcements from "./pages/Announcements";
 import FocusTimer from "./pages/FocusTimer";
 import Profile from "./pages/Profile";
 import NotFound from "./pages/NotFound";
-
+import Students from "./pages/Students";
 export default function App() {
   return (
     <Routes>
@@ -46,8 +46,7 @@ export default function App() {
             <Route element={<AdminRoute />}>
               <Route path="/learnings/new" element={<TopicEditor />} />
               <Route path="/learnings/:id/edit" element={<TopicEditor />} />
-              <Route path="/learnings/new" element={<TopicEditor key="new" />} />
-              <Route path="/learnings/:id/edit" element={<TopicEditor key="edit" />} />
+              <Route path="/students" element={<Students />} />
             </Route>
           </Route>
         </Route>
