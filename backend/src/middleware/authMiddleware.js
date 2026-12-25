@@ -2,8 +2,8 @@ import { COOKIE_NAME, verifyToken } from "../utils/token.js";
 import { AppError } from "../utils/AppError.js";
 import { findById } from "../models/userModel.js";
 
-// Checks that the person is logged in (valid cookie).
-export function protect(req, res, next) {
+// Checks if person is logged in (valid cookie) and account is not disabled.
+export async function protect(req, res, next) {
   const token = req.cookies?.[COOKIE_NAME];
 
   if (!token) {
@@ -17,12 +17,18 @@ export function protect(req, res, next) {
     throw new AppError("Invalid or expired token", 401);
   }
 
-  req.userId = decoded.id;
+  const user = await findById(decoded.id);
+  if (!user) {
+    throw new AppError("User no longer exists", 401);
+  }
+  if (!user.is_active) {
+    throw new AppError("Your account has been disabled", 401);
+  }
+
+  req.userId = user.id;
   next();
 }
 
-// Checks the person's role. Use it AFTER protect:
-//   app.get("/x", protect, restrictTo("admin"), handler)
 export function restrictTo(...roles) {
   return async (req, res, next) => {
     const user = await findById(req.userId);
@@ -37,7 +43,6 @@ export function restrictTo(...roles) {
   };
 }
 
-// Students must have a profile picture. It is optional for admins..
 export async function requireProfilePicture(req, res, next) {
   const user = await findById(req.userId);
   if (!user) {

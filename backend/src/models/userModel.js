@@ -12,9 +12,11 @@ created_at TIMESTAMP NOT NULL DEFAULT NOW()
 )
 `);
   await pool.query("ALTER TABLE users ADD COLUMN IF NOT EXISTS avatar_url TEXT");
+    //admins can disableaccount (is_active = false) and enable it again.
+  await pool.query("ALTER TABLE users ADD COLUMN IF NOT EXISTS is_active BOOLEAN NOT NULL DEFAULT TRUE");
 }
 
-const PUBLIC_COLUMNS = "id, name, email, role, created_at, avatar_url";
+const PUBLIC_COLUMNS = "id, name, email, role, created_at, avatar_url, is_active";
 export async function findByEmail(email) {
   const result = await pool.query("SELECT * FROM users WHERE email = $1", [
     email,
