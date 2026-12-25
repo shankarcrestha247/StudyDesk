@@ -46,6 +46,8 @@ export default function App() {
             <Route element={<AdminRoute />}>
               <Route path="/learnings/new" element={<TopicEditor />} />
               <Route path="/learnings/:id/edit" element={<TopicEditor />} />
+              <Route path="/learnings/new" element={<TopicEditor key="new" />} />
+              <Route path="/learnings/:id/edit" element={<TopicEditor key="edit" />} />
             </Route>
           </Route>
         </Route>

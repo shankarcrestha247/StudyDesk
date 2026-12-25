@@ -1,38 +1,47 @@
 import { useEffect, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
 import Card from "../components/ui/Card";
 import Alert from "../components/ui/Alert";
 import TopicForm from "../components/learning/TopicForm";
+import TopicFiles from "../components/learning/TopicFiles";
 import { getTopic, createTopic, updateTopic } from "../api/topics";
 
 const EMPTY = { title: "", summary: "", content: "" };
 
-// One page for both create and edit/update. Admin only.
+// One page for both: create and update. Admin only.
 export default function TopicEditor() {
   const { id } = useParams();
   const navigate = useNavigate();
+  const location = useLocation();
   const editing = Boolean(id);
 
+  const [topic, setTopic] = useState(null); // the saved topic (used for its files)
   const [initial, setInitial] = useState(editing ? null : EMPTY);
   const [error, setError] = useState("");
 
   useEffect(() => {
     if (!editing) return;
     getTopic(id)
-      .then((data) =>
+      .then((data) => {
+        setTopic(data.topic);
         setInitial({
           title: data.topic.title,
           summary: data.topic.summary,
           content: data.topic.content,
-        }),
-      )
+        });
+      })
       .catch((err) => setError(err.message));
   }, [id, editing]);
 
   async function handleSubmit(data) {
-    if (editing) await updateTopic(id, data);
-    else await createTopic(data);
-    navigate("/learnings");
+    if (editing) {
+      await updateTopic(id, data);
+      navigate("/learnings");
+    } else {
+      // After creating, open the edit page so files can be added.
+      const result = await createTopic(data);
+      navigate(`/learnings/${result.topic.id}/edit`, { state: { created: true } });
+    }
   }
 
   return (
@@ -40,6 +49,13 @@ export default function TopicEditor() {
       <h1 className="text-3xl font-extrabold text-slate-900">
         {editing ? "Edit topic" : "Add a new topic"}
       </h1>
+
+      {location.state?.created && (
+        <div className="mt-6">
+          <Alert type="success">Topic created. You can now add a cover image and a PDF below.</Alert>
+        </div>
+      )}
+
       <Card className="mt-8 sm:p-8">
         <Alert>{error}</Alert>
         {initial && (
@@ -52,6 +68,12 @@ export default function TopicEditor() {
         )}
         {!initial && !error && <p className="text-slate-600">Loading topic...</p>}
       </Card>
+
+      {editing && topic && (
+        <div className="mt-8">
+          <TopicFiles topic={topic} onChange={setTopic} />
+        </div>
+      )}
     </div>
   );
 }
