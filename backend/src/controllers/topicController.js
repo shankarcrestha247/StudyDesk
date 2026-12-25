@@ -1,11 +1,15 @@
+import fs from "node:fs/promises";
 import { AppError } from "../utils/AppError.js";
 import { validateTopic } from "../utils/topicValidator.js";
+import { isRealImage, isRealPdf, removeUploadedFile, cleanFileName } from "../utils/files.js";
 import {
   findAllTopics,
   findTopicById,
   insertTopic,
   updateTopicById,
   deleteTopicById,
+  setTopicCover,
+  setTopicMaterial,
   countProgress,
   markCompleted,
   unmarkCompleted,
@@ -75,16 +79,73 @@ export async function updateTopic(req, res) {
   res.json({ message: "Topic updated", topic });
 }
 
-// DELETE - admin only (progress and favourites of that topic are removed too)
+// DELETE - admin only (progress, favourites and the topic's files are removed too)
 export async function deleteTopic(req, res) {
-  const deleted = await deleteTopicById(parseId(req.params.id));
-  if (!deleted) {
-    throw new AppError("Topic not found", 404);
-  }
+  const topic = await requireTopic(parseId(req.params.id), req.user.id);
+  await deleteTopicById(topic.id);
+  await removeUploadedFile(topic.cover_url);
+  await removeUploadedFile(topic.file_url);
   res.json({ message: "Topic deleted" });
 }
 
-// PROGRESS - students mark a topic as completed / not completed
+
+// Runs BEFORE an upload, so no file is saved for a topic that does not exist.
+export async function topicMustExist(req, res, next) {
+  req.topic = await requireTopic(parseId(req.params.id), req.user.id);
+  next();
+}
+
+// Deletes an uploaded file that failed our checks, then answers 400.
+async function rejectUpload(file, message) {
+  await fs.unlink(file.path).catch(() => {});
+  throw new AppError(message, 400);
+}
+
+export async function uploadTopicCover(req, res) {
+  if (!req.file) {
+    throw new AppError("Choose an image to upload", 400);
+  }
+  if (!(await isRealImage(req.file.path))) {
+    await rejectUpload(req.file, "That file is not a valid image");
+  }
+  await setTopicCover(req.topic.id, `/uploads/covers/${req.file.filename}`);
+  await removeUploadedFile(req.topic.cover_url); // delete the old cover
+  const topic = await findTopicById(req.topic.id, req.user.id);
+  res.json({ message: "Cover image updated", topic });
+}
+
+export async function removeTopicCover(req, res) {
+  await setTopicCover(req.topic.id, null);
+  await removeUploadedFile(req.topic.cover_url);
+  const topic = await findTopicById(req.topic.id, req.user.id);
+  res.json({ message: "Cover image removed", topic });
+}
+
+export async function uploadTopicMaterial(req, res) {
+  if (!req.file) {
+    throw new AppError("Choose a PDF file to upload", 400);
+  }
+  if (!(await isRealPdf(req.file.path))) {
+    await rejectUpload(req.file, "That file is not a valid PDF");
+  }
+  await setTopicMaterial(
+    req.topic.id,
+    `/uploads/materials/${req.file.filename}`,
+    cleanFileName(req.file.originalname),
+  );
+  await removeUploadedFile(req.topic.file_url); 
+  const topic = await findTopicById(req.topic.id, req.user.id);
+  res.json({ message: "Study material updated", topic });
+}
+
+export async function removeTopicMaterial(req, res) {
+  await setTopicMaterial(req.topic.id, null, null);
+  await removeUploadedFile(req.topic.file_url);
+  const topic = await findTopicById(req.topic.id, req.user.id);
+  res.json({ message: "Study material removed", topic });
+}
+
+// PROGRESS : students mark a topic as completed / not completed
 export async function completeTopic(req, res) {
   const id = parseId(req.params.id);
   await requireTopic(id, req.user.id);
@@ -99,7 +160,7 @@ export async function uncompleteTopic(req, res) {
   res.json({ message: "Topic marked as not completed", progress: await getProgress(req.user.id) });
 }
 
-// FAVOURITES - students save / unsave a topic
+// FAVOURITES: save / unsave a topic
 export async function favouriteTopic(req, res) {
   const id = parseId(req.params.id);
   await requireTopic(id, req.user.id);

@@ -46,3 +46,17 @@ export function validateTopic({ title, summary, content }) {
   else if (content.trim().length > 20000) errors.content = "Content must be 20000 characters or fewer.";
   return errors;
 }
+// Files (admin)
+export function uploadCover(id, file) {
+  const form = new FormData();
+  form.append("cover", file); // the backend expects the field name "cover"
+  return api(`/topics/${id}/cover`, { method: "POST", body: form });
+}
+export const removeCover = (id) => api(`/topics/${id}/cover`, { method: "DELETE" });
+
+export function uploadMaterial(id, file) {
+  const form = new FormData();
+  form.append("material", file); // the backend expects the field name "material"
+  return api(`/topics/${id}/material`, { method: "POST", body: form });
+}
+export const removeMaterial = (id) => api(`/topics/${id}/material`, { method: "DELETE" });

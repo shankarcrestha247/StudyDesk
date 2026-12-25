@@ -7,6 +7,7 @@ import ProgressBar from "../components/learning/ProgressBar";
 import FavouriteButton from "../components/learning/FavouriteButton";
 import TopicContent from "../components/learning/TopicContent";
 import { useAuth } from "../hooks/useAuth";
+import { assetUrl } from "../utils/assetUrl";
 import {
   getTopic,
   getTopics,
@@ -98,6 +99,13 @@ export default function TopicDetail() {
       </Link>
 
       <Card className="mt-4 sm:p-8">
+        {topic.cover_url && (
+          <img
+            src={assetUrl(topic.cover_url)}
+            alt={`Cover for ${topic.title}`}
+            className="mb-6 aspect-[21/9] w-full rounded-xl object-cover"
+          />
+        )}
         <div className="flex items-start justify-between gap-4">
           <div>
             <h1 className="text-3xl font-extrabold text-slate-900 sm:text-4xl">{topic.title}</h1>
@@ -114,7 +122,20 @@ export default function TopicDetail() {
           <TopicContent content={topic.content} />
         </div>
 
-        <div className="mt-10 border-t border-slate-100 pt-6">
+        {topic.file_url && (
+          <a
+            href={assetUrl(topic.file_url)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-8 flex items-center gap-3 rounded-xl border border-brand-200 bg-brand-50 p-4 font-bold text-brand-800 hover:bg-brand-100"
+          >
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="shrink-0">
+              <path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z" />
+              <path d="M14 3v5h5M9 13h6M9 17h6" />
+            </svg>
+            <span className="min-w-0 break-words">Study material: {topic.file_name}</span>
+          </a>
+        )}
           {isAdmin ? (
             <div className="flex gap-3">
               <Button as={Link} to={`/learnings/${topic.id}/edit`} variant="outline">
@@ -139,7 +160,6 @@ export default function TopicDetail() {
               )}
             </div>
           )}
-        </div>
       </Card>
     </div>
   );

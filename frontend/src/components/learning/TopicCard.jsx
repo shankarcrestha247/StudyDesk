@@ -2,10 +2,19 @@ import { Link } from "react-router-dom";
 import Card from "../ui/Card";
 import Button from "../ui/Button";
 import FavouriteButton from "./FavouriteButton";
+import { assetUrl } from "../../utils/assetUrl";
 
 export default function TopicCard({ topic, number, isAdmin, onToggleFavourite, onDelete }) {
   return (
     <Card className="flex h-full flex-col">
+      {topic.cover_url && (
+        <img
+          src={assetUrl(topic.cover_url)}
+          alt=""
+          className="mb-4 aspect-video w-full rounded-xl object-cover"
+        />
+      )}
+
       <div className="flex items-start justify-between gap-3">
         <span className="grid h-9 w-9 place-items-center rounded-xl bg-brand-100 text-sm font-extrabold text-brand-700">
           {number}
@@ -23,7 +32,12 @@ export default function TopicCard({ topic, number, isAdmin, onToggleFavourite, o
       <p className="mt-2 flex-1 text-slate-600">{topic.summary}</p>
 
       <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
-        <span className="text-sm text-slate-500">{topic.read_minutes} min read</span>
+        <span className="flex items-center gap-2 text-sm text-slate-500">
+          {topic.read_minutes} min read
+          {topic.file_url && (
+            <span className="rounded-md bg-red-50 px-1.5 py-0.5 text-xs font-bold text-red-700">PDF</span>
+          )}
+        </span>
         {isAdmin ? (
           <div className="flex gap-2">
             <Button as={Link} to={`/learnings/${topic.id}/edit`} variant="outline" size="sm">
