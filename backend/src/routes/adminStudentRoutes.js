@@ -1,6 +1,6 @@
 import { Router } from "express";
 import { protect, restrictTo } from "../middleware/authMiddleware.js";
-import { getStudents, updateStudentStatus } from "./controllers/adminStudentController.js";
+import { getStudents, updateStudentStatus } from "../controllers/adminStudentController.js";
 
 const router = Router();
 

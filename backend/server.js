@@ -46,7 +46,8 @@ app.get("/api/about", (req, res) => {
   });
 });
 
-app.use("/api/students",protect, studentsRoutes);
+// Legacy in-memory student CRUD is admin-only. The live Students page uses /api/admin/students.
+app.use("/api/students", protect, restrictTo("admin"), studentsRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/announcements", announcementRoutes);
 app.use("/api/topics", topicRoutes);

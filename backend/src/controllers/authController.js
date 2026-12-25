@@ -38,11 +38,8 @@ export async function login(req, res) {
   if (!user || !passwordMatches) {
     throw new AppError("Invalid email or password", 401);
   }
-  if (!user || !passwordMatches) {
-    throw new AppError("Invalid email or password", 401);
-  }
   if (!user.is_active) {
-    throw new AppError("This account has been disabled. Please contact the school.", 403);
+    throw new AppError("This account has been disabled. Please contact the administrator.", 403);
   }
   const token = signToken(user.id);
   res.cookie(COOKIE_NAME, token, cookieOptions);
