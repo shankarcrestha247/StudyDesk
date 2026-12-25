@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { AuthContext } from "./AuthContext";
+import AuthContext from "./AuthContext";
 import * as authApi from "../api/auth";
 
 export default function AuthProvider({ children }) {
@@ -8,25 +8,34 @@ export default function AuthProvider({ children }) {
 
   // When the app opens, ask the server: "is this person already logged in?"
   useEffect(() => {
-      authApi
-        .getCurrentUser()
+    authApi
+      .me()
       .then((data) => setUser(data.user))
       .catch(() => setUser(null))
       .finally(() => setLoading(false));
   }, []);
 
+  // If request says "you are not logged in any more", logs out user .
+  useEffect(() => {
+    function handleExpired() {
+      setUser(null);
+    }
+    window.addEventListener("auth:expired", handleExpired);
+    return () => window.removeEventListener("auth:expired", handleExpired);
+  }, []);
+
   async function login(credentials) {
-    const data = await authApi.loginUser(credentials);
+    const data = await authApi.login(credentials);
     setUser(data.user);
   }
 
   async function register(details) {
-    await authApi.registerUser(details);
+    await authApi.register(details);
   }
 
   async function logout() {
     try {
-      await authApi.logoutUser();
+      await authApi.logout();
     } catch {
     }
     setUser(null);
