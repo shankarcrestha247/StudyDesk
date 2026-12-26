@@ -2,13 +2,17 @@ const BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:8000/api";
 
 export async function api(path, { method = "GET", body } = {}) {
   const isFormData = body instanceof FormData;
+  const token = sessionStorage.getItem("studydesk_token");
 
   let response;
   try {
     response = await fetch(`${BASE_URL}${path}`, {
       method,
-      credentials: "include", // sends the login cookie
-      headers: body && !isFormData ? { "Content-Type": "application/json" } : undefined,
+      credentials: "include",
+      headers: {
+        ...(body && !isFormData ? { "Content-Type": "application/json" } : {}),
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      },
       body: body ? (isFormData ? body : JSON.stringify(body)) : undefined,
     });
   } catch {

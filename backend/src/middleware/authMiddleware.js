@@ -2,9 +2,14 @@ import { COOKIE_NAME, verifyToken } from "../utils/token.js";
 import { AppError } from "../utils/AppError.js";
 import { findById } from "../models/userModel.js";
 
-// Checks if person is logged in (valid cookie) and account is not disabled.
+// Checks the tab's bearer token (or a legacy cookie) and confirms the account is active.
 export async function protect(req, res, next) {
-  const token = req.cookies?.[COOKIE_NAME];
+  // Browser clients send a per-tab bearer token. Keep cookie support for tools
+  // and older clients that still authenticate with the previous cookie flow.
+  const authorization = req.get("authorization");
+  const token = authorization?.startsWith("Bearer ")
+    ? authorization.slice("Bearer ".length).trim()
+    : req.cookies?.[COOKIE_NAME];
 
   if (!token) {
     throw new AppError("Not logged in", 401);
