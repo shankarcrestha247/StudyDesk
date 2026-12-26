@@ -6,7 +6,7 @@ import { assetUrl } from "../../utils/assetUrl";
 
 export default function TopicCard({ topic, number, isAdmin, onToggleFavourite, onDelete }) {
   return (
-    <Card className="flex h-full flex-col">
+    <Card className="min-w-0 flex h-full flex-col">
       {topic.cover_url && (
         <img
           src={assetUrl(topic.cover_url)}
@@ -24,12 +24,17 @@ export default function TopicCard({ topic, number, isAdmin, onToggleFavourite, o
         )}
       </div>
 
-      <h3 className="mt-4 text-xl font-bold text-slate-900">
-        <Link to={`/learnings/${topic.id}`} className="hover:text-brand-700 hover:underline">
+      <h3 className="mt-4 min-w-0 text-xl font-bold text-slate-900">
+        <Link
+          to={`/learnings/${topic.id}`}
+          className="break-words [overflow-wrap:anywhere] hover:text-brand-700 hover:underline"
+        >
           {topic.title}
         </Link>
       </h3>
-      <p className="mt-2 flex-1 text-slate-600">{topic.summary}</p>
+      <p className="mt-2 min-w-0 flex-1 break-words text-slate-600 [overflow-wrap:anywhere]">
+        {topic.summary}
+      </p>
 
       <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
         <span className="flex items-center gap-2 text-sm text-slate-500">

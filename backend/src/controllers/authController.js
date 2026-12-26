@@ -4,7 +4,6 @@ import { validateRegister, validateLogin } from "../utils/validator.js";
 import {
   signToken,
   COOKIE_NAME,
-  cookieOptions,
   clearCookieOptions,
 } from "../utils/token.js";
 import { createUser, findByEmail, findById } from "../models/userModel.js";
@@ -38,10 +37,15 @@ export async function login(req, res) {
   if (!user || !passwordMatches) {
     throw new AppError("Invalid email or password", 401);
   }
+  if (!user.is_active) {
+    throw new AppError("This account has been disabled. Please contact the administrator.", 403);
+  }
   const token = signToken(user.id);
-  res.cookie(COOKIE_NAME, token, cookieOptions);
+  // Keep clearing the old shared cookie while clients migrate to per-tab tokens.
+  res.clearCookie(COOKIE_NAME, clearCookieOptions);
   res.json({
     message: "Logged in successfully",
+    token,
     user: {
       id: user.id,
       name: user.name,

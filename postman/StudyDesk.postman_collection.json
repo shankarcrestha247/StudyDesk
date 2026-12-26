@@ -1,0 +1,120 @@
+{
+  "info": {
+    "name": "StudyDesk API - Sprint 5",
+    "description": "Manual API checks for StudyDesk. Set your own account details in the login requests. Login responses save bearer tokens into collection variables for later requests.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8000" },
+    { "key": "adminToken", "value": "" },
+    { "key": "studentToken", "value": "" },
+    { "key": "topicId", "value": "1" },
+    { "key": "announcementId", "value": "1" },
+    { "key": "studentId", "value": "1" },
+    { "key": "legacyStudentId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Public and authentication",
+      "item": [
+        {
+          "name": "Health check",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/health" }
+        },
+        {
+          "name": "Register student (use a new email)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Sample Student\",\n  \"email\": \"replace-with-a-new-email@example.com\",\n  \"password\": \"samplePass123\"\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/auth/register"
+          }
+        },
+        {
+          "name": "Student login (saves studentToken)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["if (pm.response.code === 200) {", "  const data = pm.response.json();", "  pm.collectionVariables.set('studentToken', data.token);", "  pm.test('Login returned a token', () => pm.expect(data.token).to.be.a('string').and.not.empty);", "}"] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"replace-with-student-email@example.com\",\n  \"password\": \"replace-with-student-password\"\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/auth/login"
+          }
+        },
+        {
+          "name": "Admin login (saves adminToken)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["if (pm.response.code === 200) {", "  const data = pm.response.json();", "  pm.collectionVariables.set('adminToken', data.token);", "  pm.test('Login returned a token', () => pm.expect(data.token).to.be.a('string').and.not.empty);", "}"] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"replace-with-admin-email@example.com\",\n  \"password\": \"replace-with-admin-password\"\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/auth/login"
+          }
+        },
+        {
+          "name": "Current signed-in user (student token)",
+          "request": { "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{studentToken}}", "type": "string" }] }, "method": "GET", "url": "{{baseUrl}}/api/auth/me" }
+        },
+        {
+          "name": "Logout (student token)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["if (pm.response.code === 200) {", "  pm.collectionVariables.unset('studentToken');", "  pm.test('Logout succeeded', () => pm.expect(pm.response.code).to.eql(200));", "}"] } }],
+          "request": { "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{studentToken}}", "type": "string" }] }, "method": "POST", "url": "{{baseUrl}}/api/auth/logout" }
+        }
+      ]
+    },
+    {
+      "name": "Profile (student)",
+      "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{studentToken}}", "type": "string" }] },
+      "item": [
+        { "name": "Update profile name", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"name\": \"Student Updated\"\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/profile" } },
+        { "name": "Change password (replace values)", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"currentPassword\": \"replace-with-current-password\",\n  \"newPassword\": \"newSamplePass456\"\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/profile/password" } },
+        { "name": "Upload student avatar (choose a real image)", "request": { "method": "POST", "body": { "mode": "formdata", "formdata": [{ "key": "avatar", "type": "file", "src": "" }] }, "url": "{{baseUrl}}/api/profile/avatar" } }
+      ]
+    },
+    {
+      "name": "Profile (admin)",
+      "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{adminToken}}", "type": "string" }] },
+      "item": [
+        { "name": "Update admin profile name", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"name\": \"Admin Updated\"\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/profile" } },
+        { "name": "Upload admin avatar (optional; choose a real image)", "request": { "method": "POST", "body": { "mode": "formdata", "formdata": [{ "key": "avatar", "type": "file", "src": "" }] }, "url": "{{baseUrl}}/api/profile/avatar" } },
+        { "name": "Remove admin avatar", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/profile/avatar" } },
+        { "name": "Admin-only ping", "request": { "method": "GET", "url": "{{baseUrl}}/api/admin/ping" } }
+      ]
+    },
+    {
+      "name": "Topics (student reads and actions)",
+      "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{studentToken}}", "type": "string" }] },
+      "item": [
+        { "name": "List topics", "request": { "method": "GET", "url": "{{baseUrl}}/api/topics" } },
+        { "name": "Get one topic", "request": { "method": "GET", "url": "{{baseUrl}}/api/topics/{{topicId}}" } },
+        { "name": "Mark topic complete", "request": { "method": "POST", "url": "{{baseUrl}}/api/topics/{{topicId}}/complete" } },
+        { "name": "Undo topic completion", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/topics/{{topicId}}/complete" } },
+        { "name": "Add topic favourite", "request": { "method": "POST", "url": "{{baseUrl}}/api/topics/{{topicId}}/favourite" } },
+        { "name": "Remove topic favourite", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/topics/{{topicId}}/favourite" } },
+        { "name": "List announcements", "request": { "method": "GET", "url": "{{baseUrl}}/api/announcements" } }
+      ]
+    },
+    {
+      "name": "Admin management",
+      "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{adminToken}}", "type": "string" }] },
+      "item": [
+        { "name": "List or search students", "request": { "method": "GET", "url": "{{baseUrl}}/api/admin/students?search=" } },
+        { "name": "Disable student", "request": { "method": "PATCH", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"active\": false\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/admin/students/{{studentId}}/status" } },
+        { "name": "Enable student", "request": { "method": "PATCH", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"active\": true\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/admin/students/{{studentId}}/status" } },
+        { "name": "Create topic", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"title\": \"Postman sample topic\",\n  \"summary\": \"A sample summary with enough characters.\",\n  \"content\": \"This is sample topic content long enough to pass validation.\"\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/topics" } },
+        { "name": "Update topic", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"title\": \"Updated sample topic\",\n  \"summary\": \"The updated summary has enough characters.\",\n  \"content\": \"This updated topic content is long enough to pass validation.\"\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/topics/{{topicId}}" } },
+        { "name": "Upload topic cover (choose a real image)", "request": { "method": "POST", "body": { "mode": "formdata", "formdata": [{ "key": "cover", "type": "file", "src": "" }] }, "url": "{{baseUrl}}/api/topics/{{topicId}}/cover" } },
+        { "name": "Remove topic cover", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/topics/{{topicId}}/cover" } },
+        { "name": "Upload topic PDF (choose a real PDF)", "request": { "method": "POST", "body": { "mode": "formdata", "formdata": [{ "key": "material", "type": "file", "src": "" }] }, "url": "{{baseUrl}}/api/topics/{{topicId}}/material" } },
+        { "name": "Remove topic PDF", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/topics/{{topicId}}/material" } },
+        { "name": "Delete topic (run last; destructive)", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/topics/{{topicId}}" } },
+        { "name": "Create announcement", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"title\": \"Postman sample announcement\",\n  \"body\": \"This announcement was created during manual API testing.\"\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/announcements" } },
+        { "name": "Update announcement", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"title\": \"Updated sample announcement\",\n  \"body\": \"This announcement was updated during manual API testing.\"\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/announcements/{{announcementId}}" } },
+        { "name": "Delete announcement (run last; destructive)", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/announcements/{{announcementId}}" } },
+        { "name": "Legacy in-memory student list", "request": { "method": "GET", "url": "{{baseUrl}}/api/students" } },
+        { "name": "Legacy in-memory student create", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"name\": \"Temporary Student\",\n  \"course\": \"Computer Science\"\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/students" } },
+        { "name": "Legacy in-memory student update", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"name\": \"Updated Temporary Student\",\n  \"course\": \"Computer Science\"\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/students/{{legacyStudentId}}" } },
+        { "name": "Legacy in-memory student delete", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/students/{{legacyStudentId}}" } }
+      ]
+    }
+  ]
+}

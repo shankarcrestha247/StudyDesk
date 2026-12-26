@@ -40,6 +40,18 @@ const links = [
     ),
   },
   {
+    to: "/students",
+    label: "Students",
+    adminOnly: true,
+    icon: (
+      <Icon>
+        <circle cx="9" cy="8" r="3.5" />
+        <path d="M2.5 20a6.5 6.5 0 0113 0" />
+        <path d="M16 4.5a3.5 3.5 0 010 7M18 20a6.5 6.5 0 00-2.5-5" />
+      </Icon>
+    ),
+  },
+  {
     to: "/announcements",
     label: "Announcements",
     icon: (
@@ -74,8 +86,11 @@ const links = [
 // Left bar, scrollable tab bar on phones.
 export default function Sidebar() {
   const { user } = useAuth();
-  const visibleLinks = links.filter((link) => !link.studentsOnly || user.role === "student");
-
+  const visibleLinks = links.filter((link) => {
+    if (link.studentsOnly) return user.role === "student";
+    if (link.adminOnly) return user.role === "admin";
+    return true;
+  });
   return (
     <aside className="md:w-60 md:flex-none">
       <nav

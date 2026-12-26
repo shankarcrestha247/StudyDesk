@@ -13,6 +13,7 @@ import profileRoutes from "./src/routes/profileRoutes.js";
 import { UPLOAD_ROOT } from "./src/utils/files.js";
 import cors from "cors";
 import topicRoutes from "./src/routes/topicRoutes.js";
+import adminStudentRoutes from "./src/routes/adminStudentRoutes.js";
 const app = express();
 const PORT = 8000;
 
@@ -45,11 +46,12 @@ app.get("/api/about", (req, res) => {
   });
 });
 
-app.use("/api/students",protect, studentsRoutes);
+// Legacy in-memory student CRUD is admin-only. The live Students page uses /api/admin/students.
+app.use("/api/students", protect, restrictTo("admin"), studentsRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/announcements", announcementRoutes);
 app.use("/api/topics", topicRoutes);
-// Uploaded pictures and files are served from /uploads
+app.use("/api/admin/students", adminStudentRoutes);
 app.use(
   "/uploads",
   express.static(UPLOAD_ROOT, {
