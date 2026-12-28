@@ -16,6 +16,7 @@ import {
   addFavourite,
   removeFavourite,
 } from "../models/topicModel.js";
+import { findCourse } from "../models/courseModel.js";
 
 function parseId(value) {
   const id = Number(value);
@@ -60,7 +61,11 @@ export async function createTopic(req, res) {
     throw new AppError(error, 400);
   }
   const { title, summary, content } = req.body;
-  const topic = await insertTopic(title.trim(), summary.trim(), content.trim(), req.user.id);
+  const courseId = Number(req.body.course_id);
+  if (!Number.isInteger(courseId) || courseId < 1 || !(await findCourse(courseId, req.user.id))) {
+    throw new AppError("Choose a valid course for this lesson", 400);
+  }
+  const topic = await insertTopic(title.trim(), summary.trim(), content.trim(), req.user.id, courseId);
   res.status(201).json({ message: "Topic created", topic });
 }
 

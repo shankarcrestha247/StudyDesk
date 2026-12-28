@@ -1,9 +1,10 @@
-export default function ProgressBar({ percent, label }) {
+//  progress bar. percent 0 to 100.
+export default function ProgressBar({ percent, label, showPercent = true }) {
   return (
     <div>
       <div className="flex items-center justify-between gap-3 text-sm font-bold text-slate-700">
         <span>{label}</span>
-        <span>{percent}%</span>
+        {showPercent && <span>{percent}%</span>}
       </div>
       <div
         role="progressbar"

@@ -2,41 +2,26 @@ import { Link } from "react-router-dom";
 import Card from "../ui/Card";
 import Button from "../ui/Button";
 import FavouriteButton from "./FavouriteButton";
-import { assetUrl } from "../../utils/assetUrl";
+import TopicCover from "./TopicCover";
 
 export default function TopicCard({ topic, number, isAdmin, onToggleFavourite, onDelete }) {
   return (
-    <Card className="min-w-0 flex h-full flex-col">
-      {topic.cover_url && (
-        <img
-          src={assetUrl(topic.cover_url)}
-          alt=""
-          className="mb-4 aspect-video w-full rounded-xl object-cover"
-        />
-      )}
+    <Card className="flex h-full min-h-[21.5rem] min-w-0 flex-col p-4 sm:p-5">
+      <TopicCover topic={topic} number={number} />
 
-      <div className="flex items-start justify-between gap-3">
-        <span className="grid h-9 w-9 place-items-center rounded-xl bg-brand-100 text-sm font-extrabold text-brand-700">
-          {number}
-        </span>
+      <div className="mt-4 flex min-h-12 min-w-0 items-start gap-3">
+        <h3 className="min-w-0 flex-1 line-clamp-2 break-words text-xl font-bold leading-snug text-slate-900 [overflow-wrap:anywhere]">
+          <Link to={`/learnings/${topic.id}`} className="hover:text-brand-700 hover:underline">
+            {topic.title}
+          </Link>
+        </h3>
         {!isAdmin && (
           <FavouriteButton active={topic.favourite} onToggle={() => onToggleFavourite(topic)} />
         )}
       </div>
+      <p className="mt-2 line-clamp-3 min-w-0 break-words text-slate-600 [overflow-wrap:anywhere]">{topic.summary}</p>
 
-      <h3 className="mt-4 min-w-0 text-xl font-bold text-slate-900">
-        <Link
-          to={`/learnings/${topic.id}`}
-          className="break-words [overflow-wrap:anywhere] hover:text-brand-700 hover:underline"
-        >
-          {topic.title}
-        </Link>
-      </h3>
-      <p className="mt-2 min-w-0 flex-1 break-words text-slate-600 [overflow-wrap:anywhere]">
-        {topic.summary}
-      </p>
-
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
+      <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-4">
         <span className="flex items-center gap-2 text-sm text-slate-500">
           {topic.read_minutes} min read
           {topic.file_url && (
