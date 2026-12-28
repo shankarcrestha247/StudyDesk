@@ -13,7 +13,6 @@ function ArrowIcon() {
 }
 
 export default function Hero() {
-  // If you save a photo as public/hero.jpg it is shown. If not, the drawn desk is used.
   const [hasPhoto, setHasPhoto] = useState(false);
 
   return (
@@ -21,15 +20,12 @@ export default function Hero() {
       <Container className="grid items-center gap-14 lg:grid-cols-[1.05fr_1fr] xl:gap-20">
         <div>
           <h1 className="mt-6 text-5xl font-extrabold leading-[1.05] text-navy sm:text-6xl xl:text-7xl 2xl:text-8xl">
-            Your semester, fully{" "}
-            <mark className="bg-transparent bg-[linear-gradient(transparent_62%,#f2c230_62%)] px-1 text-inherit">
-              in motion.
-            </mark>
+            Learn simple. Understand more.
           </h1>
 
           <p className="mt-6 max-w-xl text-lg text-slate-600 xl:text-xl">
-            Read short, clear topics at your own pace, tick them off, and watch your progress grow.
-            Updates from your admins are easy to find in one place.
+            Explore clear courses.
+            Track your progress, and build your understanding step by step.
           </p>
 
           <div className="mt-9 flex flex-wrap gap-3">
@@ -44,7 +40,7 @@ export default function Hero() {
 
         <div className="relative mx-auto w-full max-w-xl lg:max-w-none">
           {/* a strip of tape holding the picture */}
-          <div className="absolute -top-3 left-1/2 z-10 h-6 w-28 -translate-x-1/2 -rotate-2 bg-gold/80" aria-hidden="true" />
+          <div className="absolute -top-3 left-1/2 z-10 h-6 w-28 -translate-x-1/2 -rotate-2 bg-brand-300/80" aria-hidden="true" />
 
           <div className="relative rotate-1 rounded-3xl border-2 border-navy bg-white p-3 shadow-[8px_8px_0_0_#1f1d5c]">
             <div className="relative overflow-hidden rounded-2xl bg-brand-50">
@@ -56,7 +52,7 @@ export default function Hero() {
               />
               {hasPhoto ? (
                 <div className="absolute inset-x-0 bottom-0 bg-[linear-gradient(to_top,rgba(31,29,92,0.92),transparent)] p-5 text-white">
-                  <p className="text-xs font-bold tracking-widest text-gold">PLAN · FOCUS · PROGRESS</p>
+                  <p className="text-xs font-bold tracking-widest text-brand-200">PLAN · FOCUS · PROGRESS</p>
                   <p className="mt-1 max-w-xs font-display text-2xl font-extrabold leading-snug">
                     Everything you need, right when you need it.
                   </p>
