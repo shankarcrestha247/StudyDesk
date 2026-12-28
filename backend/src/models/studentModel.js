@@ -3,7 +3,9 @@ import pool from "../config/db.js";
 // What the admin sees about each student .
 const STUDENT_COLUMNS = `
 u.id, u.name, u.email, u.avatar_url, u.is_active, u.created_at,
-(SELECT COUNT(*) FROM topic_progress p WHERE p.user_id = u.id)::int AS completed_topics
+(SELECT COUNT(*) FROM topic_progress p JOIN topics t ON t.id = p.topic_id
+  JOIN enrollments e ON e.course_id = t.course_id AND e.user_id = u.id WHERE p.user_id = u.id)::int AS completed_topics,
+(SELECT COUNT(*) FROM topics t JOIN enrollments e ON e.course_id = t.course_id WHERE e.user_id = u.id)::int AS enrolled_topics
 `;
 
 //  An empty search returns everyone.

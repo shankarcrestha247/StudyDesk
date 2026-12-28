@@ -10,7 +10,7 @@ import {
   updateAnnouncement,
   deleteAnnouncement,
 } from "../api/announcements";
-
+import EmptyState from "../components/ui/EmptyState";
 export default function Announcements() {
   const { user } = useAuth();
   const isAdmin = user.role === "admin";
@@ -55,8 +55,8 @@ export default function Announcements() {
       <h1 className="text-3xl font-extrabold text-slate-900">Announcements</h1>
       <p className="mt-2 max-w-[72ch] leading-relaxed text-slate-600">
         {isAdmin
-          ? "Post news for students. Only admins can add, edit or delete announcements."
-          : "The latest news from your teachers and school."}
+          ? "Post updates for users. Only admins can add, edit, or delete announcements."
+          : "The latest updates from your admins."}
       </p>
 
       {isAdmin && (
@@ -70,8 +70,11 @@ export default function Announcements() {
         <Alert>{error}</Alert>
         {loading && <p className="text-slate-600">Loading announcements...</p>}
         {!loading && !error && announcements.length === 0 && (
-          <Card className="text-center text-slate-600">No announcements yet.</Card>
-        )}
+          <EmptyState
+            title="No announcements yet"
+            text={isAdmin ? "Post the first one using the form above." : "New announcements will appear here."}
+          />        
+          )}
         {announcements.map((announcement) => (
           <AnnouncementCard
             key={announcement.id}

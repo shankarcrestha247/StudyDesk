@@ -67,7 +67,7 @@ export default function TopicDetail() {
   }
 
   async function handleDelete() {
-    if (!window.confirm(`Delete "${topic.title}"? Students' progress on it will be removed too.`)) {
+    if (!window.confirm(`Delete "${topic.title}"? Users' progress on it will be removed too.`)) {
       return;
     }
     try {
@@ -84,8 +84,8 @@ export default function TopicDetail() {
         <Alert>{error}</Alert>
         {!error && <p className="text-slate-600">Loading topic...</p>}
         {error && (
-          <Button as={Link} to="/learnings" variant="outline" className="mt-4">
-            Back to topics
+          <Button as={Link} to="/courses" variant="outline" className="mt-4">
+            Back to courses
           </Button>
         )}
       </div>
@@ -94,8 +94,8 @@ export default function TopicDetail() {
 
   return (
     <div>
-      <Link to="/learnings" className="text-sm font-bold text-brand-700 hover:underline">
-        &larr; All topics
+      <Link to={topic.course_id ? `/courses/${topic.course_id}` : "/courses"} className="text-sm font-bold text-brand-700 hover:underline">
+        &larr; Back to course
       </Link>
 
       <Card className="mt-4 sm:p-8">

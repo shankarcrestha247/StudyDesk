@@ -30,11 +30,11 @@ export default function AnnouncementCard({ announcement, isAdmin, onUpdate, onDe
   }
 
   return (
-    <Card>
-      <div className="flex flex-col items-start justify-between gap-4 sm:flex-row">
+    <Card className="border-l-8 border-l-gold">   
+     <div className="flex flex-col items-start justify-between gap-4 sm:flex-row">
         <div className="min-w-0">
           <span className="mb-2 inline-flex rounded-full border border-info/30 bg-brand-50 px-2.5 py-1 text-xs font-bold text-info">
-            Teacher announcement
+            Admin announcement
           </span>
           <h3 className="text-xl font-bold text-slate-900">{announcement.title}</h3>
         </div>

@@ -25,6 +25,7 @@ export default function TopicForm({ initial, submitLabel, onSubmit, onCancel }) 
     setSubmitting(true);
     try {
       await onSubmit({
+        course_id: Number(form.course_id),
         title: form.title.trim(),
         summary: form.summary.trim(),
         content: form.content.trim(),
@@ -51,7 +52,7 @@ export default function TopicForm({ initial, submitLabel, onSubmit, onCancel }) 
         id="topic-summary"
         name="summary"
         label="Short summary"
-        placeholder="One or two sentences that tell students what they will learn"
+        placeholder="One or two sentences that tell users what they will learn"
         rows={2}
         value={form.summary}
         onChange={handleChange}

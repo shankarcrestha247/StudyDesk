@@ -51,7 +51,7 @@ export default function ProfileMenu() {
         className="flex items-center gap-1.5 rounded-full focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-300"
       >
         <Avatar user={user} size="sm" />
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={`hidden transition-transform sm:block ${open ? "rotate-180" : ""}`}>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={`hidden text-slate-600 transition-transform sm:block ${open ? "rotate-180" : ""}`}>
           <path d="M6 9l6 6 6-6" />
         </svg>
       </button>

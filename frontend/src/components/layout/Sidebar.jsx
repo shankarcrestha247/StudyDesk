@@ -1,5 +1,7 @@
 import { NavLink } from "react-router-dom";
 import { useAuth } from "../../hooks/useAuth";
+import { Link } from "react-router-dom";
+import logo from "../../assets/logo.png";
 
 function Icon({ children }) {
   return (
@@ -23,9 +25,20 @@ const links = [
   {
     to: "/learnings",
     label: "My Learning",
+    studentsOnly: true,
     icon: (
       <Icon>
         <path d="M4 19.5A2.5 2.5 0 016.5 17H20V3H6.5A2.5 2.5 0 004 5.5z" />
+      </Icon>
+    ),
+  },
+  {
+    to: "/courses",
+    label: "Courses",
+    icon: (
+      <Icon>
+        <path d="M4 5.5A2.5 2.5 0 016.5 3H20v16H6.5A2.5 2.5 0 014 16.5z" />
+        <path d="M4 16.5A2.5 2.5 0 016.5 14H20M8 7h8M8 10h8" />
       </Icon>
     ),
   },
@@ -41,7 +54,7 @@ const links = [
   },
   {
     to: "/students",
-    label: "Students",
+    label: "Users",
     adminOnly: true,
     icon: (
       <Icon>
@@ -64,6 +77,7 @@ const links = [
   {
     to: "/focus-timer",
     label: "Focus Timer",
+    studentsOnly: true,
     icon: (
       <Icon>
         <circle cx="12" cy="13" r="8" />
@@ -83,8 +97,8 @@ const links = [
   },
 ];
 
-// Left bar, scrollable tab bar on phones.
-export default function Sidebar() {
+// Fixed navigation rail on desktop and an accessible drawer on small screens.
+export default function Sidebar({ open, collapsed = false, onToggleCollapse, onClose }) {
   const { user } = useAuth();
   const visibleLinks = links.filter((link) => {
     if (link.studentsOnly) return user.role === "student";
@@ -92,28 +106,40 @@ export default function Sidebar() {
     return true;
   });
   return (
-    <aside className="md:w-60 md:flex-none">
-      <nav
-        aria-label="App menu"
-        className="flex gap-2 overflow-x-auto rounded-2xl border border-slate-200 bg-white p-2 md:flex-col md:overflow-visible md:p-3"
-      >
+    <>
+      {open && <button type="button" aria-label="Close navigation menu" onClick={onClose} className="fixed inset-0 z-30 bg-slate-950/40 md:hidden" />}
+      <aside className={`fixed inset-y-0 left-0 z-40 flex w-[250px] flex-col border-r border-slate-200 bg-white transition-[width,transform] duration-200 md:sticky md:top-0 md:h-screen md:translate-x-0 ${collapsed ? "md:w-24" : "md:w-[250px]"} ${open ? "translate-x-0" : "-translate-x-full"}`}>
+        <div className={`flex shrink-0 flex-col pb-2 ${collapsed ? "items-center" : "items-stretch px-6"}`}>
+          <div className={`flex h-[68px] items-center ${collapsed ? "justify-center" : "justify-between"}`}>
+            <Link to="/dashboard" onClick={onClose} aria-label="StudyDesk dashboard" className="flex min-w-0 items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600">
+              <img src={logo} alt="" className={`shrink-0 object-contain ${collapsed ? "h-10 w-10" : "h-9 w-auto"}`} />
+              <span className={`whitespace-nowrap text-lg font-bold text-slate-900 ${collapsed ? "md:hidden" : ""}`}>StudyDesk</span>
+            </Link>
+            {!collapsed && <button type="button" aria-label="Minimize sidebar" title="Minimize sidebar" aria-expanded="true" onClick={onToggleCollapse} className="hidden h-9 w-9 shrink-0 place-items-center rounded-lg text-slate-600 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 md:grid"><svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M9 4v16M14 9l-3 3 3 3" /></svg></button>}
+          </div>
+          {collapsed && <button type="button" aria-label="Expand sidebar" title="Expand sidebar" aria-expanded="false" onClick={onToggleCollapse} className="hidden h-9 w-9 shrink-0 place-items-center rounded-lg text-slate-600 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 md:grid"><svg viewBox="0 0 24 24" className="h-5 w-5 rotate-180" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M9 4v16M14 9l-3 3 3 3" /></svg></button>}
+        </div>
+        <nav aria-label="App menu" className={`flex flex-1 flex-col gap-1 overflow-y-auto py-5 ${collapsed ? "px-2 md:px-2" : "px-3"}`}>
         {visibleLinks.map((link) => (
           <NavLink
             key={link.to}
             to={link.to}
+            title={link.label}
+            aria-label={link.label}
             className={({ isActive }) =>
-              `flex shrink-0 items-center gap-3 rounded-xl px-4 py-2.5 text-sm font-bold transition-colors ${
-                isActive ? "bg-brand-600 text-white" : "text-slate-700 hover:bg-brand-100"
+              `flex shrink-0 items-center gap-3 rounded-lg py-3 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 ${collapsed ? "justify-center px-0 md:px-0" : "px-3.5"} ${
+                isActive ? "bg-brand-50 text-brand-700" : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
               }`
             }
+            onClick={onClose}
+            end={link.to === "/dashboard"}
           >
             {link.icon}
-            {link.to === "/learnings" && user.role?.toLowerCase() === "admin"
-              ? "Manage Topics"
-              : link.label}
+            <span className={collapsed ? "md:hidden" : ""}>{link.label}</span>
           </NavLink>
         ))}
-      </nav>
-    </aside>
+        </nav>
+      </aside>
+    </>
   );
 }

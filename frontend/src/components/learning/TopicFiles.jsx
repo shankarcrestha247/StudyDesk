@@ -46,7 +46,7 @@ export default function TopicFiles({ topic, onChange }) {
     <Card className="sm:p-8">
       <h2 className="text-xl font-bold text-slate-900">Cover image and study material</h2>
       <p className="mt-1 text-slate-600">
-        The cover appears on the topic card. Students can open the PDF from the topic page.
+        The cover appears on the topic card. Users can open the PDF from the lesson page.
       </p>
 
       <div className="mt-5 flex flex-col gap-3">

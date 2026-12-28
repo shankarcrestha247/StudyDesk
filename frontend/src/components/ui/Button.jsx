@@ -24,7 +24,7 @@ export default function Button({
 }) {
   return (
     <Component
-      className={`inline-flex items-center justify-center gap-2 rounded-xl font-bold transition-colors focus:outline-none
+      className={`inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-bold transition-colors focus:outline-none
         focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 ${variants[variant]}
         ${sizes[size]} ${className}`}
       {...props}

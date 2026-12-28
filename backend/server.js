@@ -14,6 +14,7 @@ import { UPLOAD_ROOT } from "./src/utils/files.js";
 import cors from "cors";
 import topicRoutes from "./src/routes/topicRoutes.js";
 import adminStudentRoutes from "./src/routes/adminStudentRoutes.js";
+import courseRoutes from "./src/routes/courseRoutes.js";
 const app = express();
 const PORT = 8000;
 
@@ -51,6 +52,7 @@ app.use("/api/students", protect, restrictTo("admin"), studentsRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/announcements", announcementRoutes);
 app.use("/api/topics", topicRoutes);
+app.use("/api/courses", courseRoutes);
 app.use("/api/admin/students", adminStudentRoutes);
 app.use(
   "/uploads",
