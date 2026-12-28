@@ -1,5 +1,4 @@
-import { Link, NavLink } from "react-router-dom";
-import Container from "./Container";
+import { Link, useLocation } from "react-router-dom";
 import Button from "../ui/Button";
 import ProfileMenu from "./ProfileMenu";
 import { useAuth } from "../../hooks/useAuth";
@@ -7,10 +6,12 @@ import logo from "../../assets/logo.png";
 
 export default function Navbar() {
   const { user } = useAuth();
+  const { pathname } = useLocation();
+  if (user && pathname !== "/" && pathname !== "/terms" && pathname !== "/login" && pathname !== "/register") return null;
 
   return (
     <header className="border-b border-slate-200 bg-white">
-      <Container className="grid grid-cols-[1fr_auto_1fr] items-center py-3">
+      <div className="mx-auto grid w-full max-w-[1600px] grid-cols-[1fr_auto_1fr] items-center px-4 py-3 sm:px-6 lg:px-10">
         <Link
           to="/"
           aria-label="StudyDesk home"
@@ -19,20 +20,7 @@ export default function Navbar() {
           <img src={logo} alt="StudyDesk" className="h-9 w-auto sm:h-11" />
         </Link>
 
-        <nav aria-label="Main" className="justify-self-center">
-          {user && (
-            <NavLink
-              to="/dashboard"
-              className={({ isActive }) =>
-                `border-b-4 px-2 py-1 text-base font-bold text-slate-900 transition-colors sm:text-lg ${
-                  isActive ? "border-brand-600" : "border-transparent hover:border-slate-300"
-                }`
-              }
-            >
-              Dashboard
-            </NavLink>
-          )}
-        </nav>
+        <span />
 
         <div className="flex items-center gap-3 justify-self-end">
           {user ? (
@@ -58,7 +46,7 @@ export default function Navbar() {
             </>
           )}
         </div>
-      </Container>
+      </div>
     </header>
   );
 }

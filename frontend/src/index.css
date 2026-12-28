@@ -2,7 +2,7 @@
 
 @theme {
   --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-display: "Manrope", ui-sans-serif, system-ui, sans-serif;
 
   --color-brand-50: #f4f5ff;
   --color-brand-100: #e3e0ff;
@@ -17,7 +17,7 @@
 
   --color-navy: #1f1d5c;
   --color-gold: #f2c230;
-  --color-paper: #faf7f0;
+  --color-paper: #f8f9fc;
 }
 
 @layer base {
@@ -25,17 +25,13 @@
     scroll-behavior: smooth;
   }
 
-  /* Warm paper with a faint dotted grid, like a notebook page. */
   body {
     background-color: var(--color-paper);
-    background-image: radial-gradient(rgba(31, 29, 92, 0.08) 1px, transparent 1px);
-    background-size: 24px 24px;
     color: var(--color-slate-900);
     font-family: var(--font-sans);
   }
 
-  h1,
-  h2 {
+  h1, h2, h3 {
     font-family: var(--font-display);
     letter-spacing: -0.015em;
   }
