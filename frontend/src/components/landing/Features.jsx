@@ -4,18 +4,18 @@ import FeatureCard from "./FeatureCard";
 const steps = [
   {
     number: "01",
-    title: "Pick a topic",
-    text: "Every topic is short and written in plain words, so you always know what you will learn.",
+    title: "Choose what you want to learn",
+    text: "Explore bite-sized lessons written in clear, simple language.",
   },
   {
     number: "02",
-    title: "Read it, tick it off",
-    text: "Read at your own speed. When you are done, mark the topic as complete.",
+    title: "Learn at your own pace",
+    text: "Take your time with each lesson and pick up where you left off.",
   },
   {
     number: "03",
-    title: "Watch your progress grow",
-    text: "Your progress bar shows exactly how much of the path you have finished.",
+    title: "Build your understanding",
+    text: "Track your progress as you complete lessons and grow your knowledge step by step.",
   },
 ];
 
@@ -24,7 +24,7 @@ export default function Features() {
     <section id="features" className="scroll-mt-6 border-y border-navy/10 bg-white/70 py-16 sm:py-20">
       <Container>
         <h2 className="max-w-2xl text-4xl font-extrabold text-navy sm:text-5xl">
-          Three simple steps, every day
+          Simple learning, made for everyone
         </h2>
         <div className="mt-12 grid gap-10 md:grid-cols-3 lg:gap-14">
           {steps.map((step) => (
