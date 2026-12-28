@@ -57,7 +57,7 @@ export default function AvatarUploader({ user, onChange }) {
       <p className="mt-1 text-sm text-slate-600">
         {isAdmin
           ? "Optional for administrators."
-          : "Required for students. A clear photo helps your teachers recognise you."}{" "}
+          : "Required for users. A clear photo helps admins recognise you."}{" "}
         JPG, PNG or WebP, up to 2 MB.
       </p>
 
