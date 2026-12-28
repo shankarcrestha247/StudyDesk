@@ -1,13 +1,10 @@
-import Card from "../ui/Card";
-
-export default function FeatureCard({ icon, title, text }) {
+// One numbered step in the learning overview.
+export default function FeatureCard({ number, title, text }) {
   return (
-    <Card className="h-full p-6">
-      <div className="mb-4 grid h-12 w-12 place-items-center rounded-xl bg-brand-50 text-brand-600">
-        {icon}
-      </div>
-      <h3 className="text-lg font-bold text-slate-900">{title}</h3>
-      <p className="mt-2 leading-6 text-slate-600">{text}</p>
-    </Card>
+    <article className="flex flex-col">
+      <p className="font-display text-6xl font-extrabold leading-none text-brand-200">{number}</p>
+      <h3 className="mt-3 text-2xl font-bold text-navy">{title}</h3>
+      <p className="mt-2 text-slate-600">{text}</p>
+    </article>
   );
 }
