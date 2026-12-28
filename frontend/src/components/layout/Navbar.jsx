@@ -15,9 +15,10 @@ export default function Navbar() {
         <Link
           to="/"
           aria-label="StudyDesk home"
-          className="justify-self-start overflow-hidden rounded-xl bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2"
+          className="flex items-center gap-3 justify-self-start overflow-hidden rounded-xl bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2"
         >
-          <img src={logo} alt="StudyDesk" className="h-9 w-auto sm:h-11" />
+          <img src={logo} alt="" className="h-9 w-9 object-contain sm:h-11 sm:w-11" />
+          <span className="text-lg font-bold tracking-tight text-slate-900 sm:text-xl">StudyDesk</span>
         </Link>
 
         <span />
