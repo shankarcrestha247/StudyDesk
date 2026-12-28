@@ -18,6 +18,8 @@ import FocusTimer from "./pages/FocusTimer";
 import Profile from "./pages/Profile";
 import NotFound from "./pages/NotFound";
 import Students from "./pages/Students";
+import CourseDetail from "./pages/CourseDetail";
+import CourseEditor from "./pages/CourseEditor";
 export default function App() {
   return (
     <Routes>
@@ -35,8 +37,10 @@ export default function App() {
         <Route element={<ProtectedRoute />}>
           <Route element={<AppShell />}>
             <Route path="/dashboard" element={<Dashboard />} />
-            <Route path="/learnings" element={<Learning />} />
+            <Route path="/learnings" element={<Learning enrolledOnly />} />
             <Route path="/learnings/:id" element={<TopicDetail />} />
+            <Route path="/courses" element={<Learning />} />
+            <Route path="/courses/:id" element={<CourseDetail />} />
             <Route path="/favourites" element={<Favourites />} />
             <Route path="/announcements" element={<Announcements />} />
             <Route path="/focus-timer" element={<FocusTimer />} />
@@ -46,6 +50,8 @@ export default function App() {
             <Route element={<AdminRoute />}>
               <Route path="/learnings/new" element={<TopicEditor />} />
               <Route path="/learnings/:id/edit" element={<TopicEditor />} />
+              <Route path="/courses/new" element={<CourseEditor />} />
+              <Route path="/courses/:id/edit" element={<CourseEditor />} />
               <Route path="/students" element={<Students />} />
             </Route>
           </Route>
