@@ -1,7 +1,7 @@
 import pool from "../config/db.js";
 
 const COURSE_SELECT = `
-  c.id, c.title, c.description, c.level, c.created_at,
+  c.id, c.title, c.description, c.level, c.video_url, c.resources, c.created_at,
   (SELECT COUNT(*) FROM topics t WHERE t.course_id = c.id)::int AS lesson_count,
   EXISTS (SELECT 1 FROM enrollments e WHERE e.course_id = c.id AND e.user_id = $1) AS enrolled,
   EXISTS (SELECT 1 FROM course_favourites cf WHERE cf.course_id = c.id AND cf.user_id = $1) AS favourite,
@@ -49,18 +49,21 @@ export async function findCourse(id, userId) {
   };
 }
 
-export async function insertCourse({ title, description, level, adminId }) {
+export async function insertCourse({ title, description, level, videoUrl, resources, adminId }) {
   const result = await pool.query(
-    `INSERT INTO courses (title, description, level, admin_id) VALUES ($1, $2, $3, $4) RETURNING id`,
-    [title, description, level, adminId],
+    `INSERT INTO courses (title, description, level, video_url, resources, admin_id)
+     VALUES ($1, $2, $3, $4, $5::jsonb, $6) RETURNING id`,
+    [title, description, level, videoUrl || null, JSON.stringify(resources || []), adminId],
   );
   return result.rows[0].id;
 }
 
-export async function updateCourse(id, { title, description, level }) {
+export async function updateCourse(id, { title, description, level, videoUrl, resources }) {
   const result = await pool.query(
-    `UPDATE courses SET title = $1, description = $2, level = $3, updated_at = NOW() WHERE id = $4 RETURNING id`,
-    [title, description, level, id],
+    `UPDATE courses
+     SET title = $1, description = $2, level = $3, video_url = $4, resources = $5::jsonb, updated_at = NOW()
+     WHERE id = $6 RETURNING id`,
+    [title, description, level, videoUrl || null, JSON.stringify(resources || []), id],
   );
   return result.rowCount > 0;
 }

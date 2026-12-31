@@ -29,6 +29,8 @@ updated_at TIMESTAMP
 `);
   await pool.query("ALTER TABLE topics ADD COLUMN IF NOT EXISTS course_id INTEGER REFERENCES courses(id) ON DELETE CASCADE");
   await pool.query("ALTER TABLE topics ADD COLUMN IF NOT EXISTS lesson_order INTEGER NOT NULL DEFAULT 1");
+  await pool.query("ALTER TABLE courses ADD COLUMN IF NOT EXISTS video_url TEXT");
+  await pool.query("ALTER TABLE courses ADD COLUMN IF NOT EXISTS resources JSONB NOT NULL DEFAULT '[]'::jsonb");
   await pool.query(`
     INSERT INTO courses (title, description, level)
     SELECT 'General', 'Existing lessons moved here. Enroll to begin learning.', 'Beginner'
