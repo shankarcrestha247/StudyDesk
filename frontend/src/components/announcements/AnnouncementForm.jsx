@@ -45,30 +45,38 @@ export default function AnnouncementForm({
       <Input
         id={`title-${submitLabel}`}
         name="title"
-        label="Title"
-        placeholder="e.g. Mid-term exam timetable"
+        label="Announcement title"
+        placeholder="e.g. Mid-term exam schedule released"
         value={form.title}
         onChange={handleChange}
         error={errors.title}
+        maxLength={150}
       />
-      <Textarea
-        id={`body-${submitLabel}`}
-        name="body"
-        label="Message"
-        placeholder="Write the announcement here"
-        value={form.body}
-        onChange={handleChange}
-        error={errors.body}
-      />
-      <div className="flex gap-3">
-        <Button type="submit" disabled={submitting}>
-          {submitting ? "Saving..." : submitLabel}
-        </Button>
+      <div>
+        <Textarea
+          id={`body-${submitLabel}`}
+          name="body"
+          label="Message"
+          placeholder="Write a clear update for students and team members..."
+          value={form.body}
+          onChange={handleChange}
+          error={errors.body}
+          rows={4}
+          maxLength={2000}
+        />
+        <p className="mt-1 text-right text-xs text-slate-500 dark:text-slate-400">
+          {form.body.length} / 2000
+        </p>
+      </div>
+      <div className="flex flex-wrap items-center justify-end gap-2.5 pt-1">
         {onCancel && (
           <Button type="button" variant="outline" onClick={onCancel}>
             Cancel
           </Button>
         )}
+        <Button type="submit" disabled={submitting}>
+          {submitting ? "Saving..." : submitLabel}
+        </Button>
       </div>
     </form>
   );
