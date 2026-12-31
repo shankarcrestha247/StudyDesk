@@ -1,9 +1,9 @@
 const variants = {
   primary: "bg-brand-600 text-white hover:bg-brand-700",
-  secondary: "border border-slate-200 bg-white text-slate-800 hover:bg-slate-100",
+  secondary: "border border-slate-200 bg-white text-slate-800 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800",
   outline:
-    "border border-slate-200 bg-white text-slate-800 hover:border-brand-600 hover:text-brand-700",
-  danger: "border border-red-200 bg-white text-red-700 hover:bg-red-50",
+    "border border-slate-200 bg-white text-slate-800 hover:border-brand-600 hover:text-brand-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-brand-400 dark:hover:text-brand-300",
+  danger: "border border-red-200 bg-white text-red-700 hover:bg-red-50 dark:border-red-500/40 dark:bg-slate-900 dark:text-red-400 dark:hover:bg-red-500/15",
 };
 
 const sizes = {
