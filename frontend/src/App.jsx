@@ -14,6 +14,7 @@ import TopicDetail from "./pages/TopicDetail";
 import TopicEditor from "./pages/TopicEditor";
 import Favourites from "./pages/Favourites";
 import Announcements from "./pages/Announcements";
+import Notifications from "./pages/Notifications";
 import FocusTimer from "./pages/FocusTimer";
 import Profile from "./pages/Profile";
 import NotFound from "./pages/NotFound";
@@ -43,6 +44,7 @@ export default function App() {
             <Route path="/courses/:id" element={<CourseDetail />} />
             <Route path="/favourites" element={<Favourites />} />
             <Route path="/announcements" element={<Announcements />} />
+            <Route path="/notifications" element={<Notifications />} />
             <Route path="/focus-timer" element={<FocusTimer />} />
             <Route path="/profile" element={<Profile />} />
 
