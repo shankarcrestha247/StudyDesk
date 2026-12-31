@@ -7,16 +7,61 @@ function idFrom(value) {
   return id;
 }
 
+function isValidHttpUrl(value) {
+  try {
+    const parsed = new URL(value);
+    return parsed.protocol === "http:" || parsed.protocol === "https:";
+  } catch {
+    return false;
+  }
+}
+
 function courseInput(body) {
   const title = typeof body.title === "string" ? body.title.trim() : "";
   const description = typeof body.description === "string" ? body.description.trim() : "";
   const level = typeof body.level === "string" ? body.level.trim() : "";
+  const rawVideoUrl = typeof body.video_url === "string" ? body.video_url.trim() : "";
+
   if (title.length < 3 || title.length > 150) throw new AppError("Course title must be 3 to 150 characters", 400);
   if (description.length > 500) throw new AppError("Description must be 500 characters or fewer", 400);
   if (!["Beginner", "Intermediate", "Advanced"].includes(level)) {
     throw new AppError("Choose Beginner, Intermediate, or Advanced", 400);
   }
-  return { title, description, level };
+
+  let videoUrl = null;
+  if (rawVideoUrl) {
+    if (rawVideoUrl.length > 500 || !isValidHttpUrl(rawVideoUrl)) {
+      throw new AppError("Video URL must be a valid http:// or https:// link", 400);
+    }
+    videoUrl = rawVideoUrl;
+  }
+
+  let resources = [];
+  if (body.resources !== undefined) {
+    if (!Array.isArray(body.resources)) {
+      throw new AppError("Resources must be a list of links", 400);
+    }
+    if (body.resources.length > 10) {
+      throw new AppError("You can add up to 10 resource links per course", 400);
+    }
+    resources = body.resources
+      .map((item) => ({
+        title: typeof item?.title === "string" ? item.title.trim() : "",
+        url: typeof item?.url === "string" ? item.url.trim() : "",
+      }))
+      .filter((item) => item.title || item.url);
+
+    for (const item of resources) {
+      if (!item.title || item.title.length > 100) {
+        throw new AppError("Each link title must be 1 to 100 characters", 400);
+      }
+      if (!item.url || item.url.length > 500 || !isValidHttpUrl(item.url)) {
+        throw new AppError("Each resource link must be a valid http:// or https:// URL", 400);
+      }
+    }
+  }
+
+  return { title, description, level, videoUrl, resources };
 }
 
 export async function getCourses(req, res) {
