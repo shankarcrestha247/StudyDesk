@@ -1,8 +1,6 @@
-import { useState } from "react";
 import { Link } from "react-router-dom";
 import Container from "../layout/Container";
 import Button from "../ui/Button";
-import DeskScene from "../illustrations/DeskScene";
 
 function ArrowIcon() {
   return (
@@ -13,17 +11,15 @@ function ArrowIcon() {
 }
 
 export default function Hero() {
-  const [hasPhoto, setHasPhoto] = useState(false);
-
   return (
     <section className="overflow-hidden py-10 sm:py-16 lg:py-20">
       <Container className="grid items-center gap-14 lg:grid-cols-[1.05fr_1fr] xl:gap-20">
         <div>
-          <h1 className="mt-6 text-5xl font-extrabold leading-[1.05] text-navy sm:text-6xl xl:text-7xl 2xl:text-8xl">
+          <h1 className="mt-6 text-5xl font-extrabold leading-[1.05] text-navy dark:text-slate-100 sm:text-6xl xl:text-7xl 2xl:text-8xl">
             Learn simple. Understand more.
           </h1>
 
-          <p className="mt-6 max-w-xl text-lg text-slate-600 xl:text-xl">
+          <p className="mt-6 max-w-xl text-lg text-slate-600 dark:text-slate-400 xl:text-xl">
             Explore clear courses.
             Track your progress, and build your understanding step by step.
           </p>
@@ -39,38 +35,11 @@ export default function Hero() {
         </div>
 
         <div className="relative mx-auto w-full max-w-xl lg:max-w-none">
-          {/* a strip of tape holding the picture */}
-          <div className="absolute -top-3 left-1/2 z-10 h-6 w-28 -translate-x-1/2 -rotate-2 bg-brand-300/80" aria-hidden="true" />
-
-          <div className="relative rotate-1 rounded-3xl border-2 border-navy bg-white p-3 shadow-[8px_8px_0_0_#1f1d5c]">
-            <div className="relative overflow-hidden rounded-2xl bg-brand-50">
-              <img
-                src="/hero.jpg"
-                alt=""
-                onLoad={() => setHasPhoto(true)}
-                className={hasPhoto ? "aspect-[4/3] w-full object-cover" : "hidden"}
-              />
-              {hasPhoto ? (
-                <div className="absolute inset-x-0 bottom-0 bg-[linear-gradient(to_top,rgba(31,29,92,0.92),transparent)] p-5 text-white">
-                  <p className="text-xs font-bold tracking-widest text-brand-200">PLAN · FOCUS · PROGRESS</p>
-                  <p className="mt-1 max-w-xs font-display text-2xl font-extrabold leading-snug">
-                    Everything you need, right when you need it.
-                  </p>
-                </div>
-              ) : (
-                <DeskScene className="w-full" />
-              )}
-            </div>
-          </div>
-
-          {/* a little preview of the real progress bar */}
-          <div className="absolute -bottom-6 left-2 w-60 -rotate-3 rounded-2xl border-2 border-navy bg-white p-4 shadow-[4px_4px_0_0_#1f1d5c] sm:-left-4 sm:w-64">
-            <p className="text-sm font-bold text-navy">HTML Basics</p>
-            <div className="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-brand-100">
-              <div className="h-full w-[63%] rounded-full bg-brand-600" />
-            </div>
-            <p className="mt-2 text-xs font-semibold text-slate-600">5 of 8 topics completed</p>
-          </div>
+          <img
+            src="/study-desk-hero.png"
+            alt="A study desk illustration with a laptop, books, a plant, and an HTML Basics progress card"
+            className="w-full"
+          />
         </div>
       </Container>
     </section>
