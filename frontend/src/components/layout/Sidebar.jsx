@@ -108,16 +108,16 @@ export default function Sidebar({ open, collapsed = false, onToggleCollapse, onC
   return (
     <>
       {open && <button type="button" aria-label="Close navigation menu" onClick={onClose} className="fixed inset-0 z-30 bg-slate-950/40 md:hidden" />}
-      <aside className={`fixed inset-y-0 left-0 z-40 flex w-[250px] flex-col border-r border-slate-200 bg-white transition-[width,transform] duration-200 md:sticky md:top-0 md:h-screen md:translate-x-0 ${collapsed ? "md:w-24" : "md:w-[250px]"} ${open ? "translate-x-0" : "-translate-x-full"}`}>
+      <aside className={`fixed inset-y-0 left-0 z-40 flex w-[250px] flex-col border-r border-slate-200 bg-white transition-[width,transform] duration-200 md:sticky md:top-0 md:h-screen md:translate-x-0 dark:border-slate-800 dark:bg-slate-900 ${collapsed ? "md:w-24" : "md:w-[250px]"} ${open ? "translate-x-0" : "-translate-x-full"}`}>
         <div className={`flex shrink-0 flex-col pb-2 ${collapsed ? "items-center" : "items-stretch px-6"}`}>
           <div className={`flex h-[68px] items-center ${collapsed ? "justify-center" : "justify-between"}`}>
             <Link to="/dashboard" onClick={onClose} aria-label="StudyDesk dashboard" className="flex min-w-0 items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600">
               <img src={logo} alt="" className={`shrink-0 object-contain ${collapsed ? "h-10 w-10" : "h-9 w-auto"}`} />
-              <span className={`whitespace-nowrap text-lg font-bold text-slate-900 ${collapsed ? "md:hidden" : ""}`}>StudyDesk</span>
+              <span className={`whitespace-nowrap text-lg font-bold text-slate-900 dark:text-slate-100 ${collapsed ? "md:hidden" : ""}`}>StudyDesk</span>
             </Link>
-            {!collapsed && <button type="button" aria-label="Minimize sidebar" title="Minimize sidebar" aria-expanded="true" onClick={onToggleCollapse} className="hidden h-9 w-9 shrink-0 place-items-center rounded-lg text-slate-600 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 md:grid"><svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M9 4v16M14 9l-3 3 3 3" /></svg></button>}
+            {!collapsed && <button type="button" aria-label="Minimize sidebar" title="Minimize sidebar" aria-expanded="true" onClick={onToggleCollapse} className="hidden h-9 w-9 shrink-0 place-items-center rounded-lg text-slate-600 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 md:grid dark:text-slate-300 dark:hover:bg-slate-800"><svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M9 4v16M14 9l-3 3 3 3" /></svg></button>}
           </div>
-          {collapsed && <button type="button" aria-label="Expand sidebar" title="Expand sidebar" aria-expanded="false" onClick={onToggleCollapse} className="hidden h-9 w-9 shrink-0 place-items-center rounded-lg text-slate-600 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 md:grid"><svg viewBox="0 0 24 24" className="h-5 w-5 rotate-180" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M9 4v16M14 9l-3 3 3 3" /></svg></button>}
+          {collapsed && <button type="button" aria-label="Expand sidebar" title="Expand sidebar" aria-expanded="false" onClick={onToggleCollapse} className="hidden h-9 w-9 shrink-0 place-items-center rounded-lg text-slate-600 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 md:grid dark:text-slate-300 dark:hover:bg-slate-800"><svg viewBox="0 0 24 24" className="h-5 w-5 rotate-180" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M9 4v16M14 9l-3 3 3 3" /></svg></button>}
         </div>
         <nav aria-label="App menu" className={`flex flex-1 flex-col gap-1 overflow-y-auto py-5 ${collapsed ? "px-2 md:px-2" : "px-3"}`}>
         {visibleLinks.map((link) => (
@@ -128,7 +128,7 @@ export default function Sidebar({ open, collapsed = false, onToggleCollapse, onC
             aria-label={link.label}
             className={({ isActive }) =>
               `flex shrink-0 items-center gap-3 rounded-lg py-3 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 ${collapsed ? "justify-center px-0 md:px-0" : "px-3.5"} ${
-                isActive ? "bg-brand-50 text-brand-700" : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                isActive ? "bg-brand-50 text-brand-700 dark:bg-brand-500/20 dark:text-brand-300" : "text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100"
               }`
             }
             onClick={onClose}
